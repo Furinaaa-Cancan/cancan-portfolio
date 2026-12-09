@@ -156,7 +156,7 @@ def verify_and_activate(output):
             expected = (expected,) if isinstance(expected, str) else expected
             if expected and res.headers.get_content_type() not in expected:
                 raise ValueError(f'Wrong remote Content-Type: {name}')
-            if (Path(name).suffix in ('.woff2', '.m4a', '.json', '.glb') or name.startswith('assets/rem-lab/modeling/rem-surfaces/')) and res.headers.get('Access-Control-Allow-Origin') not in ('*', SITE_ORIGIN):
+            if (Path(name).suffix in ('.woff2', '.m4a', '.json', '.glb') or name.startswith('assets/rem-lab/modeling/rem-studio-surfaces/')) and res.headers.get('Access-Control-Allow-Origin') not in ('*', SITE_ORIGIN):
                 raise ValueError(f'Asset CORS is missing: {name}')
     for name in sorted(EXISTING_VIDEO):
         with urlopen(Request(f'{ORIGIN}/{Path(name).name}', method='HEAD'), timeout=30) as res:

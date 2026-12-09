@@ -15,6 +15,9 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT_MODULE = "/projects/rem-lab/disease/daw/app/project.js"
 DAW_PROXY = "/__preview/daw/"
+OSS_ASSET_PREFIX = re.compile(
+    rb"https://cancan-portfolio-media\.oss-cn-shanghai\.aliyuncs\.com/portfolio/[a-f0-9]{16}/(?=assets/)"
+)
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
@@ -28,15 +31,28 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             # The browser uses the same origin during preview. The published module
             # still points directly to the immutable OSS release.
             module = f'export const BASE = "{DAW_PROXY}";\n'.encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/javascript; charset=utf-8")
-            self.send_header("Content-Length", str(len(module)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            return BytesIO(module)
+            return self.preview_response(module, "text/javascript")
         if path.startswith(DAW_PROXY):
             return self.open_daw_asset(unquote(path.removeprefix(DAW_PROXY)))
+
+        # Published artwork, fonts and models resolve locally while editing.
+        # Keep the published HTML on disk pointed at OSS.
+        if path.endswith((".html", "/")):
+            page = Path(self.translate_path(path))
+            if path.endswith("/"):
+                page /= "index.html"
+            if page.is_file():
+                html = OSS_ASSET_PREFIX.sub(b"/", page.read_bytes())
+                return self.preview_response(html, "text/html")
         return super().send_head()
+
+    def preview_response(self, data, media_type):
+        self.send_response(200)
+        self.send_header("Content-Type", f"{media_type}; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        return BytesIO(data)
 
     def open_daw_asset(self, asset):
         if any(part in ("", ".", "..") for part in asset.split("/")):
