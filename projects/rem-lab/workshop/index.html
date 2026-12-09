@@ -116,124 +116,65 @@
     }
     [data-reveal].in { opacity: 1; transform: translateY(0); }
 
-    /* ---- HERO: Monumental Exhibition Opening ---- */
+    /* ---- HERO: Compact Exhibition Masthead (No Duplicate Cover!) ---- */
     .hero {
-      padding: calc(64px + clamp(28px, 4vw, 54px)) var(--edge) clamp(56px, 8vw, 110px);
-      min-height: 94svh;
-      display: flex; flex-direction: column; justify-content: space-between;
+      padding: calc(64px + clamp(22px, 3vw, 40px)) var(--edge) clamp(24px, 3vw, 38px);
     }
     .hero-meta {
       display: flex; justify-content: space-between; align-items: center; gap: 20px;
-      padding-bottom: 18px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
       font: 400 10px/1.4 var(--mono); letter-spacing: .14em; color: var(--muted);
       text-transform: uppercase;
     }
-    .hero-title-wrap {
-      padding: clamp(28px, 4.5vw, 62px) 0 clamp(24px, 3.5vw, 48px);
+    .hero-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(18px, 3vw, 44px);
+      align-items: end;
+      padding-top: clamp(20px, 2.8vw, 34px);
     }
     .hero-title {
-      font: 300 clamp(54px, 9.2vw, 144px)/.9 var(--serif);
+      grid-column: 1 / 8;
+      font: 300 clamp(44px, 6.4vw, 96px)/.92 var(--serif);
       letter-spacing: -.04em;
       color: var(--ink);
     }
     .hero-title .line { display: block; overflow: hidden; padding: .06em 0; margin: -.06em 0; }
     .hero-title .line > span {
       display: block; transform: translateY(108%);
-      animation: rise 1.15s var(--ease) forwards;
+      animation: rise 1s var(--ease) forwards;
     }
-    .hero-title .line:nth-child(2) > span { animation-delay: .1s; }
-    .hero-title em { color: var(--sage); padding-left: .12em; }
+    .hero-title em { color: var(--sage); }
     @keyframes rise { to { transform: translateY(0); } }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: clamp(20px, 3vw, 44px);
-      align-items: end;
-    }
-    .hero-col-copy {
-      grid-column: 1 / 6;
-      display: flex; flex-direction: column; gap: 28px;
+    .hero-side {
+      grid-column: 8 / 13;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+      padding-bottom: 6px;
     }
     .hero-lead {
-      font-size: 15px; line-height: 1.9; color: var(--ink-2);
+      font-size: 13.5px; line-height: 1.8; color: var(--ink-2);
       max-width: 40ch;
     }
     .hero-lead strong { color: var(--ink); font-weight: 500; }
-
-    .hero-ledger {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      padding: 18px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .hero-ledger dt {
-      font: 400 9.5px/1.3 var(--mono); letter-spacing: .12em; color: var(--muted);
-      text-transform: uppercase; margin-bottom: 6px;
-    }
-    .hero-ledger dd {
-      margin: 0; font: 300 clamp(28px, 3vw, 42px)/1 var(--serif); letter-spacing: -.03em;
-    }
-
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
-    .cta-solid {
-      display: inline-flex; align-items: center; gap: 14px;
-      padding: 15px 26px;
-      background: var(--ink); color: var(--bg);
-      font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
-      transition: background .3s var(--ease), transform .3s var(--ease);
-    }
-    .cta-solid:hover { background: var(--amber); transform: translateY(-2px); }
     .cta-ghost {
-      font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
-      padding: 10px 0; border-bottom: 1px solid var(--line);
+      font: 500 10.5px/1 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+      padding: 6px 0; border-bottom: 1px solid var(--ink);
       transition: border-color .25s, color .25s;
     }
-    .cta-ghost:hover { border-color: var(--ink); color: var(--amber); }
+    .cta-ghost:hover { border-color: var(--amber); color: var(--amber); }
 
-    .hero-col-plate { grid-column: 6 / 13; }
-    .plate-frame {
-      overflow: hidden; background: var(--bg-warm);
-    }
-    .plate-frame img {
-      display: block; width: 100%; height: auto;
-      transform: scale(1.04);
-      animation: plateIn 1.4s var(--ease) .15s forwards;
-    }
-    @keyframes plateIn { to { transform: scale(1); } }
-    .plate-cap {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding-top: 12px;
-      font: 400 10px/1.4 var(--mono); letter-spacing: .1em; color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    /* ---- SECTION 01: Full-Bleed Twilight 3D Cinema Stage (Scroll-Safe!) ---- */
+    /* ---- SECTION 01: Full-Bleed Twilight 3D Cinema Stage (Above the Fold!) ---- */
     .stage-band {
       background: var(--night);
       color: #f4efe6;
-      padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 112px);
+      padding: clamp(22px, 3vw, 36px) 0 clamp(44px, 5vw, 68px);
       scroll-margin-top: 64px;
     }
-    .stage-head {
-      padding: 0 var(--edge) clamp(28px, 3.6vw, 48px);
-      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 24px; align-items: end;
-    }
-    .stage-head-l { grid-column: 1 / 7; }
     .kicker {
       font: 400 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase;
       color: #9e9184; margin-bottom: 14px; display: block;
-    }
-    .stage-head h2 {
-      font: 300 clamp(44px, 6vw, 88px)/.94 var(--serif); letter-spacing: -.04em;
-    }
-    .stage-head h2 em { color: var(--rem); }
-    .stage-head-r {
-      grid-column: 8 / 13;
-      display: flex; flex-direction: column; gap: 14px;
-      color: #bcb1a5; font-size: 13.5px; line-height: 1.85;
     }
 
     .cinema-wrap {
@@ -671,8 +612,7 @@
     .closing-foot a:hover { color: #f4efe6; }
 
     @media (max-width: 960px) {
-      .hero-col-copy, .hero-col-plate,
-      .stage-head-l, .stage-head-r,
+      .hero-title, .hero-side,
       .plinth-col, .ledger-col,
       .sys-stage, .craft-chapters { grid-column: 1 / -1; position: static; }
       .tb-nav { display: none; }
@@ -704,7 +644,7 @@
   </header>
 
   <main>
-    <!-- Monumental Hero -->
+    <!-- Compact Exhibition Masthead (Direct into Live 3D!) -->
     <section class="hero" aria-labelledby="ws-title">
       <div class="hero-meta">
         <span>03 / INTERACTIVE 3D WORK</span>
@@ -712,57 +652,21 @@
         <span>REM LAB · 2026</span>
       </div>
 
-      <div class="hero-title-wrap">
+      <div class="hero-row">
         <h1 class="hero-title" id="ws-title">
-          <span class="line"><span>3D Cold Drinks</span></span>
-          <span class="line"><span><em>Workshop.</em></span></span>
+          <span class="line"><span>3D Cold Drinks <em>Workshop.</em></span></span>
         </h1>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-col-copy">
+        <div class="hero-side">
           <p class="hero-lead">
-            在 17:45 的黄金黄昏街角，由精细体素版<strong>蕾姆（Rem）</strong>掌勺的互动冷饮工坊。无倒计时、无失败惩罚——挑选、落刀、搅拌、街角漫游，并自动装订成一份可扫码复现的 4 页手工志。
+            在 17:45 的黄昏街角，由体素版<strong>蕾姆（Rem）</strong>掌勺的互动冷饮工坊——挑选、切果、搅拌、街角漫游，并装订成 4 页手工志。
           </p>
-          <dl class="hero-ledger">
-            <div><dt>Fruits</dt><dd>456</dd></div>
-            <div><dt>Families</dt><dd>75</dd></div>
-            <div><dt>Zine Pages</dt><dd>04</dd></div>
-          </dl>
-          <div class="hero-actions">
-            <a class="cta-solid" href="#live-stage">Enter 3D Stage <span aria-hidden="true">↓</span></a>
-            <a class="cta-ghost" href="https://furinaaa-cancan.github.io/voxel-cold-workshop/" target="_blank" rel="noopener">Launch Fullscreen ↗</a>
-          </div>
+          <a class="cta-ghost" href="https://furinaaa-cancan.github.io/voxel-cold-workshop/" target="_blank" rel="noopener">Launch Fullscreen ↗</a>
         </div>
-
-        <figure class="hero-col-plate">
-          <div class="plate-frame">
-            <img
-              src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/393a225ffac07341/assets/rem-lab/works/cold-drinks.png"
-              alt="Rem holds a voxel avocado and a green cold drink."
-              width="1448" height="1086" fetchpriority="high"
-            />
-          </div>
-          <figcaption class="plate-cap">
-            <span>Plate 01 — Rem &amp; Avocado Cooler</span>
-            <span>Three.js · WebGL2 HDR</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- Full-Bleed Scroll-Safe 3D Stage -->
-    <section class="stage-band" id="live-stage" aria-labelledby="stage-title">
-      <div class="stage-head" data-reveal>
-        <div class="stage-head-l">
-          <span class="kicker">01 / LIVE INTERACTIVE STAGE</span>
-          <h2 id="stage-title">Step behind<br /><em>Rem's counter.</em></h2>
-        </div>
-        <div class="stage-head-r">
-          <p>直接走入曲面铜框玻璃吧台：用 WASD 或点击地面控制体素蕾姆，从货箱取出任意水果、冲洗落刀、搅拌装杯，或推门走上黄昏露台撸猫、惊雀、把夕阳滑入蓝调时刻。</p>
-        </div>
-      </div>
-
+    <!-- Full-Bleed Scroll-Safe 3D Stage (Immediately Above the Fold!) -->
+    <section class="stage-band" id="live-stage" aria-label="Live Interactive 3D Stage">
       <div class="cinema-wrap" id="cinema-shell">
         <div class="cinema-hud">
           <span class="hud-status"><i aria-hidden="true"></i>COOL CORNER 3D · FINE-VOXEL REM</span>
