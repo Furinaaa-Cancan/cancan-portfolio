@@ -19,8 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com'
 SITE_ORIGIN = 'https://furinaaa-cancan.github.io'
 PAGES = ('index.html', 'projects/legal-ai/index.html', 'projects/rem-lab/index.html',
+         'projects/rem-lab/3d/index.html', 'projects/rem-lab/3d/viewer/index.html',
          'projects/rem-lab/disease/index.html', 'projects/rem-lab/disease/daw/index.html')
-ATTR = re.compile(r'\b(src|href|poster|srcset|data-image|data-video|data-preview|data-session)=([' + '\"\'' + r'])(.*?)\2', re.S)
+ATTR = re.compile(r'\b(src|href|poster|srcset|data-image|data-video|data-preview|data-session|data-model|data-detail)=([' + '\"\'' + r'])(.*?)\2', re.S)
 CSS_URL = re.compile(r'url\(\s*[\"\']?([^\)\"\']+)')
 EXISTING_VIDEO = {'assets/showreel.mp4', 'assets/showreel-10bit.mp4'}
 
@@ -54,7 +55,7 @@ class References(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
-            if value and key in ('src', 'href', 'poster', 'srcset', 'data-image', 'data-video', 'data-preview', 'data-session'):
+            if value and key in ('src', 'href', 'poster', 'srcset', 'data-image', 'data-video', 'data-preview', 'data-session', 'data-model', 'data-detail'):
                 if key == 'srcset':
                     self.urls.extend(part.strip().split()[0] for part in value.split(','))
                 else:
@@ -142,6 +143,7 @@ def verify_and_activate(output):
     expected_types = {'.css': 'text/css', '.js': ('application/javascript', 'text/javascript'),
                       '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp4': 'video/mp4',
                       '.m4a': ('audio/mp4', 'audio/x-m4a'), '.json': 'application/json',
+                      '.glb': ('model/gltf-binary', 'application/octet-stream'),
                       '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp'}
     for name, info in manifest['assets'].items():
         if digest(ROOT / name) != info['sha256']:
@@ -154,7 +156,7 @@ def verify_and_activate(output):
             expected = (expected,) if isinstance(expected, str) else expected
             if expected and res.headers.get_content_type() not in expected:
                 raise ValueError(f'Wrong remote Content-Type: {name}')
-            if Path(name).suffix in ('.woff2', '.m4a', '.json') and res.headers.get('Access-Control-Allow-Origin') not in ('*', SITE_ORIGIN):
+            if (Path(name).suffix in ('.woff2', '.m4a', '.json', '.glb') or name.startswith('assets/rem-lab/modeling/rem-surfaces/')) and res.headers.get('Access-Control-Allow-Origin') not in ('*', SITE_ORIGIN):
                 raise ValueError(f'Asset CORS is missing: {name}')
     for name in sorted(EXISTING_VIDEO):
         with urlopen(Request(f'{ORIGIN}/{Path(name).name}', method='HEAD'), timeout=30) as res:

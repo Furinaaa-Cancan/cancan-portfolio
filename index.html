@@ -7,10 +7,10 @@
   <meta name="description" content="Cancan，AI 全栈开发者，专注于 AI Agent 工作流、全栈产品开发、评测与部署。" />
   <meta name="theme-color" content="#f6f4ef" />
   <link rel="icon" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/fonts/noto-sans-sc-700.woff2?v=26" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/fonts/noto-sans-sc-400.woff2?v=26" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/home.css" />
-  <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/rem-cover.css" />
+  <link rel="preload" href="assets/fonts/noto-sans-sc-700.woff2?v=26" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/noto-sans-sc-400.woff2?v=26" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/home.css?v=directions" />
+  <link rel="stylesheet" href="assets/rem-cover.css?v=directions" />
   <script>
     // The opening counter plays once per browsing session — the first time the site is opened in a tab — unless motion
     // is reduced (append ?intro to see it again); intro.js takes it from here (or the page shows after 3 s regardless).
@@ -69,7 +69,7 @@
       <div class="personal-bio-copy">
         <p class="personal-bio-lead">Cancan，AI Agent 全栈开发者，REM Lab（Resonance · Embodiment · Musicality）创始人、独立课题组组长（PI）。主要从事 AI Agent 工作流、智能应用系统与虚拟角色多模态表达的研究与开发。</p>
         <p>在应用开发方面，围绕真实业务场景开展产品设计与系统建设，独立完成 AI 工作流、前后端架构、系统集成、评测与部署。目前参与法律广告合规项目的联合创业，负责核心系统的设计与工程实现。</p>
-        <p>在独立研究方面，主持 REM Lab 的研究与开发工作，聚焦 Live2D 角色建模与动态表达、AI 语音合成及 AI 翻唱三个方向，开展素材构建、实验验证与作品制作。</p>
+        <p id="independent-research">在独立研究方面，主持 REM Lab 的研究与开发工作，聚焦 Live2D 角色建模与动态表达、AI 语音合成、AI 翻唱及 3D 角色建模四个方向，开展素材构建、实验验证与作品制作。</p>
         <p>目前，REM Lab 的研究协作者（Collaborators）来自国内外多所高校：国内有清华大学、北京大学、中国科学院大学、上海交通大学、浙江大学、南京大学、北京航空航天大学、香港科技大学、武汉大学、天津大学、西安交通大学和华东师范大学等，海外有英国帝国理工学院、英国剑桥大学、瑞士苏黎世联邦理工大学、英国伦敦大学学院、新加坡南洋理工大学、澳大利亚墨尔本大学、德国慕尼黑工业大学、澳大利亚国立大学、加拿大多伦多大学、英国格拉斯哥大学和美国波士顿大学等，另有一名在多伦多工作的工程师，共同推进课题探索与工程实践。课题组现招募实习生、研究生及研究协作者，研究方向由兴趣驱动。有意加入或开展合作者，欢迎将个人简历及感兴趣的研究方向发送至 <a href="mailto:cancansauce@163.com">cancansauce@163.com</a>。</p>
       </div>
     </section>
@@ -102,39 +102,44 @@
         <span class="work-more">View project</span>
       </div>
     </a><!-- /work-item -->
-    <a class="work-item work-lab" id="rem-lab" href="projects/rem-lab/index.html" data-reveal>
-      <div class="work-asset lab-cover lab-art" role="img" aria-label="REM Lab：冬装蕾姆手持横屏手机，屏幕右下角展示小蕾姆直播形象、戴耳机的角色语音交流、四人演唱场景的三段斜切拼贴">
-        <div class="lab-art-motion">
-          <div class="lab-art-brand">REM <i>Lab</i><span>CHARACTER · VOICE · EXPRESSION</span></div>
+    <article class="work-item work-lab" id="rem-lab" data-reveal>
+      <div class="work-asset lab-cover lab-art" role="group" aria-label="REM Lab 四个研究方向">
+        <a class="lab-art-motion" href="projects/rem-lab/index.html#motion" aria-label="Live2D研究方向">
+          <div class="lab-art-brand">REM <i>Lab</i><span>CHARACTER RESEARCH</span></div>
           <div class="lab-art-label"><span>01 / EMBODIMENT</span><strong>Live2D</strong><small>纯 AI 制作 · 角色动态表达</small></div>
           <img class="lab-embodiment-scene" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/rem-cover/embodiment-stage-v10.png" alt="" width="1983" height="793" loading="lazy" />
           <img class="lab-model-character" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/rem-cover/rem-holding-phone-v13.png" alt="" width="1254" height="1254" loading="lazy" />
-        </div>
-        <div class="lab-art-voice">
+        </a>
+        <a class="lab-art-voice" href="projects/rem-lab/index.html#voice" aria-label="AI 语音研究方向">
           <img class="lab-art-voice-scene" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/rem-cover/voice-conversation-v10.png" alt="" width="1983" height="793" loading="lazy" />
           <img class="lab-voice-character" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/rem-cover/voice-listening-original.png" alt="" width="1254" height="1254" loading="lazy" />
           <div class="lab-art-label"><span>02 / RESONANCE</span><strong>AI 语音</strong><small>角色声音 · 倾听与交流</small></div>
-        </div>
-        <div class="lab-art-singing"><img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/rem-cover/singing-stage-original-no-title.svg" alt="" width="1920" height="1080" loading="lazy" /><div class="lab-art-label"><span>03 / MUSICALITY</span><strong>AI 翻唱</strong><small>音色转换 · 歌声表达</small></div></div>
+        </a>
+        <a class="lab-art-singing" href="projects/rem-lab/index.html#singing" aria-label="AI 翻唱研究方向"><img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/b059b4d94fa9f4ac/assets/rem-cover/singing-stage-original-no-title.svg" alt="" width="1920" height="1080" loading="lazy" /><div class="lab-art-label"><span>03 / MUSICALITY</span><strong>AI 翻唱</strong><small>音色转换 · 歌声表达</small></div></a>
+        <a class="lab-art-modeling" href="projects/rem-lab/index.html#modeling" aria-label="3D 建模研究方向">
+          <img src="assets/rem-lab/modeling/rem-native/03.webp" alt="" width="1600" height="2240" loading="lazy" decoding="async"/>
+          <div class="lab-art-label"><span>04 / 3D MODELING</span><strong>3D 建模</strong><small>角色建模 · 骨骼与动作</small></div>
+        </a>
       </div>
       <div class="work-meta">
         <span class="work-year"><time datetime="2026-08">2026.08</time> – 至今</span>
         <h3>REM Lab</h3>
         <p class="work-lab-name">Resonance · Embodiment · Musicality</p>
-        <p class="work-desc">角色智能与多模态表达实验室，聚焦虚拟角色的动态表现、声音生成与音乐表达，把自由探索做成可运行、可复现的作品。</p>
+        <p class="work-desc">角色智能与多模态表达实验室，围绕虚拟角色的二维动态、语音、歌声与三维形体开展研究，把实验做成可观看、可聆听、可交互的作品。</p>
         <ul class="work-points">
-          <li><b>Live2D · 纯 AI 制作</b>用 Codex 从零完成原画、建模与动态表达</li>
-          <li><b>AI 语音</b>角色语音合成与多语言表达</li>
-          <li><b>AI 翻唱</b>音色转换、逐句修整与混音评测</li>
+          <li><b><a href="projects/rem-lab/index.html#motion">Live2D · 纯 AI 制作</a></b>用 Codex 从零完成原画、建模与动态表达</li>
+          <li><b><a href="projects/rem-lab/index.html#voice">AI 语音</a></b>角色语音合成与多语言表达</li>
+          <li><b><a href="projects/rem-lab/index.html#singing">AI 翻唱</a></b>音色转换、逐句修整与混音评测</li>
+          <li><b><a href="projects/rem-lab/index.html#modeling">3D 建模</a></b>角色分件建模、骨骼绑定与动作验证</li>
         </ul>
         <dl class="work-facts">
           <div><dt>team</dt><dd>Glass Bead Academy · 独立课题组</dd></div>
           <div><dt>role</dt><dd>Cancan 任 REM Lab 独立课题组组长（PI）<span>独立开展研究选题、实验设计与工程实现</span></dd></div>
           <div><dt>open call</dt><dd>招募实习生、研究生及研究协作者<span>研究方向由兴趣驱动，欢迎将个人简历及感兴趣的研究方向发送至 cancansauce@163.com。</span></dd></div>
         </dl>
-        <span class="work-more">查看课题组与招生简章 ↗</span>
+        <a class="work-more" href="projects/rem-lab/index.html">查看课题组与招生简章 ↗</a>
       </div>
-    </a><!-- /lab-item -->
+    </article><!-- /lab-item -->
     <a class="work-github" href="https://github.com/Furinaaa-Cancan" target="_blank" rel="noopener">More projects on GitHub <span aria-hidden="true">↗</span></a>
   </section>
   <template data-pii-html="sec_edu"></template>

@@ -3,9 +3,9 @@
 .rc-performance{margin:12px 0 0;overflow:hidden}.work-asset.lab-cover .rc-performance img,.rc-performance img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transform:none;will-change:auto}
 
 /* Source artwork, composed as a square diagonal triptych. */
-.work-asset.lab-art{aspect-ratio:1;align-self:flex-start;container-type:inline-size;background:#fbf8f0;color:#253b44}
-.lab-art-motion,.lab-art-voice,.lab-art-singing{position:absolute;inset:0;overflow:hidden}
-.lab-art-motion{background:#f6f4ed;clip-path:polygon(0 0,100% 0,100% 32%,0 40%)}
+.work-asset.lab-art{aspect-ratio:4/5;align-self:flex-start;container-type:inline-size;background:#fbf8f0;color:#253b44}
+.lab-art-motion,.lab-art-voice,.lab-art-singing,.lab-art-modeling{position:absolute;inset:0;overflow:hidden}
+.lab-art-motion{background:#f6f4ed;clip-path:polygon(0 0,100% 0,100% 24%,0 31%)}
 .lab-art-brand{position:absolute;left:5%;top:4%;font-size:5cqw;line-height:1;font-weight:700;letter-spacing:-.06em;z-index:2}
 .lab-art-brand i{font-family:Georgia,serif;font-weight:400}
 .lab-art-brand>span{display:block;margin-top:10px;font:500 1.25cqw/1.4 ui-monospace,monospace;letter-spacing:.13em}
@@ -13,14 +13,28 @@
 .lab-art-label>span{font:500 clamp(7px,1.35cqw,11px)/1.2 ui-monospace,monospace;letter-spacing:.1em}
 .lab-art-label strong{font-size:clamp(15px,4cqw,30px);line-height:1;font-weight:700;letter-spacing:-.04em}
 .lab-art-label small{font-size:clamp(8px,1.7cqw,13px);line-height:1.4;font-weight:500}
-.lab-art-motion .lab-art-label{top:23%}
-.work-asset.lab-art .lab-embodiment-scene{inset:0 0 auto;width:100%;height:40%;object-fit:cover;transform:none;will-change:auto}
-.work-asset.lab-art .lab-model-character{inset:auto;right:4%;top:0;width:41%;height:35%;object-fit:contain;object-position:center bottom;transform:none;will-change:auto;z-index:1}
+.lab-art-motion .lab-art-label{top:16%}
+.work-asset.lab-art .lab-embodiment-scene{inset:0 0 auto;width:100%;height:31%;object-fit:cover;transform:none;will-change:auto}
+.work-asset.lab-art .lab-model-character{inset:auto;right:4%;top:0;width:41%;height:28%;object-fit:contain;object-position:center bottom;transform:none;will-change:auto;z-index:1}
 
-.lab-art-voice{background:#becaa9;clip-path:polygon(0 41%,100% 33%,100% 59%,0 71%)}
-.work-asset.lab-art .lab-art-voice-scene{inset:33% 0 auto;width:100%;height:40%;object-fit:cover;transform:none;will-change:auto}
-.work-asset.lab-art .lab-voice-character{inset:auto;right:2%;top:35.5%;width:28%;height:27%;object-fit:contain;object-position:center;transform:none;will-change:auto;z-index:1}
-.lab-art-voice .lab-art-label{top:54%}
-.lab-art-singing{top:60%;background:#647caa;clip-path:polygon(0 27.5%,100% 0,100% 100%,0 100%)}
+.lab-art-voice{background:#becaa9;clip-path:polygon(0 31.6%,100% 24.6%,100% 48%,0 55%)}
+.work-asset.lab-art .lab-art-voice-scene{inset:24% 0 auto;width:100%;height:31%;object-fit:cover;transform:none;will-change:auto}
+.work-asset.lab-art .lab-voice-character{inset:auto;right:2%;top:25.5%;width:28%;height:23%;object-fit:contain;object-position:center;transform:none;will-change:auto;z-index:1}
+.lab-art-voice .lab-art-label{top:39.5%}
+.lab-art-singing{top:48.6%;bottom:20%;background:#647caa;clip-path:polygon(0 22.3%,100% 0,100% 78%,0 100%)}
 .work-asset.lab-art .lab-art-singing>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:none;will-change:auto}
-.lab-art-singing .lab-art-label{bottom:6cqw;color:#fff;text-shadow:0 1px 6px #263f63}
+.lab-art-singing .lab-art-label{bottom:3.4cqw;color:#fff;text-shadow:0 1px 6px #263f63}
+
+
+.lab-art-modeling {
+  top: 73.7%;
+  background: linear-gradient(110deg, #e5e4ed, #c8cce1);
+  clip-path: polygon(0 26%, 100% 0, 100% 100%, 0 100%);
+}
+.work-asset.lab-art .lab-art-modeling > img {
+  inset: -7% 0 auto auto; width: 57%; height: 265%;
+  object-fit: contain; object-position: center top; transform: none; will-change: auto;
+}
+.lab-art-modeling .lab-art-label { bottom: 4cqw; }
+.lab-art > a { color: inherit; text-decoration: none; }
+.lab-art > a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .17em; }

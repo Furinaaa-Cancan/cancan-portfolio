@@ -79,7 +79,7 @@ This repository contains the pages, styles, interactions, and presentation asset
 With Python 3 installed, run this command from the repository root:
 
 ```bash
-python3 -m http.server 8767
+python3 tools/preview.py 8767
 ```
 
-Open [http://127.0.0.1:8767/](http://127.0.0.1:8767/) in your browser. No build step is required for local preview.
+Open [http://127.0.0.1:8767/](http://127.0.0.1:8767/) in your browser. No build step is required. The DISEASE DAW uses the preview server to load its published project files and requires an internet connection.
