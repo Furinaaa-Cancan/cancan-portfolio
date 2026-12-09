@@ -70,10 +70,13 @@ export function renderTracks() {
   }
   box.scrollTop = top;
 }
+const EYE_ON = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8s2.4-4 6.5-4 6.5 4 6.5 4-2.4 4-6.5 4-6.5-4-6.5-4z"/><circle cx="8" cy="8" r="1.8" fill="currentColor" stroke="none"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 2.2l11.6 11.6M6.5 4.2A6.5 6.5 0 0 1 8 4c4.1 0 6.5 4 6.5 4a11 11 0 0 1-2.1 2.4M4.1 5.6A11 11 0 0 0 1.5 8s2.4 4 6.5 4c.9 0 1.7-.2 2.4-.5"/></svg>';
 function trackItem({ id, name, color, noEye, t }) {
   const s = S.trk[id] || {};
   const eye = noEye ? el('span', { class: 'eye' })
-    : el('button', { class: 'eye', title: s.hidden ? '显示这条轨' : '隐藏这条轨（隐藏后也不出声）' }, s.hidden ? '◌' : '👁');
+    : el('button', { class: 'eye' + (s.hidden ? ' is-off' : ''), title: s.hidden ? '显示这条轨' : '隐藏这条轨（隐藏后也不出声）' });
+  if (!noEye) eye.innerHTML = s.hidden ? EYE_OFF : EYE_ON;
   if (!noEye) eye.addEventListener('click', (e) => {
     e.stopPropagation();
     const k = (S.trk[id] ||= {}); k.hidden = !k.hidden;

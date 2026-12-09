@@ -3,51 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>多轨台</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="app/daw.css">
-  <link rel="preconnect" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com" crossorigin />
+<title>REM DAW · 多轨台</title>
+<link rel="icon" type="image/svg+xml" href="app/logo.svg">
+<link rel="stylesheet" href="app/daw.css?v=20261209">
+<link rel="preconnect" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com" crossorigin />
 </head>
 <body>
 <div id="app">
   <header id="topbar">
-    <div class="brand"><span class="logo"></span><div style="min-width:0"><div class="t" id="pj-title">多轨台</div><div class="s" id="pj-sub"></div></div></div>
-    <div class="transport">
-      <button class="ic" id="bt-home" title="回到开头（Home）"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
-      <button class="ic play" id="bt-play" title="播放 / 暂停（空格）"><svg viewBox="0 0 16 16" id="ic-play"><path d="M4 2l10 6-10 6z"/></svg></button>
-      <button class="ic" id="bt-stop" title="停止并回到播放起点（再按回到开头）"><svg viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></svg></button>
-      <button class="ic" id="bt-loop" title="循环（L）"><svg viewBox="0 0 16 16"><path d="M4 5h7V3l3 3-3 3V7H4a1 1 0 0 0-1 1v1H1V8a3 3 0 0 1 3-3zm8 6H5v2l-3-3 3-3v2h7a1 1 0 0 0 1-1V8h2v1a3 3 0 0 1-3 3z"/></svg></button>
+    <div class="tb-left">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="lg-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1e2533"/>
+                <stop offset="100%" stop-color="#0d1017"/>
+              </linearGradient>
+              <linearGradient id="lg-ac" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9dc0ff"/>
+                <stop offset="100%" stop-color="#5d8ef7"/>
+              </linearGradient>
+              <linearGradient id="lg-am" x1="20" y1="7" x2="25" y2="15" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f5c26b"/>
+                <stop offset="100%" stop-color="#de9638"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="30" height="30" rx="7.5" fill="url(#lg-bg)" stroke="#334057" stroke-width="1.2"/>
+            <rect x="2.2" y="2.2" width="27.6" height="27.6" rx="6.5" stroke="#ffffff" stroke-opacity="0.06" stroke-width="0.8"/>
+            <rect x="7.5" y="7" width="3" height="18" rx="1.5" fill="#090c11"/>
+            <rect x="7.5" y="13.5" width="3" height="11.5" rx="1.5" fill="url(#lg-ac)" fill-opacity="0.85"/>
+            <rect x="6.5" y="12" width="5" height="2.6" rx="1.1" fill="#e6eeff"/>
+            <rect x="14.5" y="7" width="3" height="18" rx="1.5" fill="#090c11"/>
+            <rect x="14.5" y="9" width="3" height="16" rx="1.5" fill="url(#lg-ac)"/>
+            <rect x="13.5" y="7.8" width="5" height="2.6" rx="1.1" fill="#ffffff"/>
+            <rect x="21.5" y="7" width="3" height="18" rx="1.5" fill="#090c11"/>
+            <rect x="21.5" y="15.5" width="3" height="9.5" rx="1.5" fill="#5cc8b8" fill-opacity="0.9"/>
+            <rect x="20.5" y="14" width="5" height="2.6" rx="1.1" fill="url(#lg-am)"/>
+          </svg>
+        </span>
+        <div class="brand-meta">
+          <div class="brand-row">
+            <span class="brand-badge">REM DAW</span>
+            <div class="t" id="pj-title">多轨台</div>
+          </div>
+          <div class="s" id="pj-sub"></div>
+        </div>
+      </div>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <div class="pane-toggles">
+        <button class="chipbtn ico" id="bt-left" title="显示 / 隐藏左侧版本与轨道栏（⌘1）"><svg viewBox="0 0 16 16"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-11zm1.5 0v11H6v-11H3.5zm4 0v11h5v-11h-5z"/></svg></button>
+        <button class="chipbtn ico" id="bt-right" title="显示 / 隐藏右侧问题与标注栏（⌘2）"><svg viewBox="0 0 16 16"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-11zm1.5 0v11h5v-11h-5zm6.5 0v11h2.5v-11H10z"/></svg></button>
+      </div>
     </div>
-    <div class="lcd"><div class="tm" id="lcd-t">0:00.000</div><div class="sc" id="lcd-s">—</div></div>
-    <div class="ab">
-      <div class="abbtn a" id="ab-a" title="A 版本（单击切到 A；V 键来回）"><span class="k">A</span><select id="sel-a" title="选 A 的版本"></select></div>
-      <button id="ab-swap" title="A/B 切换（V），保持同一时间点"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M2 5h9V3l3 3-3 3V7H2zm12 6H5v2l-3-3 3-3v2h9z"/></svg></button>
-      <div class="abbtn b" id="ab-b" title="B 版本（单击切到 B；V 键来回）"><span class="k">B</span><select id="sel-b" title="选 B 的版本"></select></div>
+
+    <div class="tb-center">
+      <div class="transport" role="group" aria-label="走带控制">
+        <button class="ic" id="bt-home" title="回到开头（Home）"><svg viewBox="0 0 16 16"><path d="M3 2.5h1.8v11H3zM13.5 2.5v11L5.8 8z"/></svg></button>
+        <button class="ic play" id="bt-play" title="播放 / 暂停（空格）"><svg viewBox="0 0 16 16" id="ic-play"><path d="M4.2 2.5l9.3 5.5-9.3 5.5z"/></svg></button>
+        <button class="ic" id="bt-stop" title="停止并回到播放起点（再按回到开头）"><svg viewBox="0 0 16 16"><path d="M3.5 3.5h9v9h-9z"/></svg></button>
+        <button class="ic" id="bt-loop" title="循环（L）"><svg viewBox="0 0 16 16"><path d="M4 5h7V3l3 3-3 3V7H4a1 1 0 0 0-1 1v1H1.2V8A2.8 2.8 0 0 1 4 5zm8 6H5v2l-3-3 3-3v2h7a1 1 0 0 0 1-1V8h1.8v1A2.8 2.8 0 0 1 12 11z"/></svg></button>
+      </div>
+
+      <div class="lcd" aria-label="时间码与当前段落">
+        <div class="tm" id="lcd-t">0:00.000</div>
+        <div class="sc" id="lcd-s">—</div>
+      </div>
+
+      <div class="ab" role="group" aria-label="A/B 版本对照">
+        <div class="abbtn a" id="ab-a" title="A 版本（单击切到 A；V 键来回）"><span class="k">A</span><select id="sel-a" title="选 A 的版本"></select></div>
+        <button id="ab-swap" title="A/B 切换（V），保持同一时间点"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M2 5.2h9V3.2l3 3-3 3V7.2H2zm12 5.6H5v2l-3-3 3-3v2h9z"/></svg></button>
+        <div class="abbtn b" id="ab-b" title="B 版本（单击切到 B；V 键来回）"><span class="k">B</span><select id="sel-b" title="选 B 的版本"></select></div>
+      </div>
+
+      <div class="meter" title="总输出电平（峰值，dBFS）">
+        <canvas id="meter"></canvas>
+        <span class="v" id="meter-v">−∞</span>
+      </div>
     </div>
-    <div class="meter" title="总输出电平（峰值，dBFS）"><canvas id="meter"></canvas><span class="v" id="meter-v">−∞</span></div>
-    <div class="grow"></div>
+
     <div class="tools">
-      <button class="chipbtn ico" id="bt-left" title="显示 / 隐藏左侧版本与轨道栏（⌘1）"><svg viewBox="0 0 16 16"><path d="M2 2h12v12H2zm1.5 1.5v9h3v-9z"/></svg></button>
-      <button class="chipbtn ico" id="bt-right" title="显示 / 隐藏右侧问题与标注栏（⌘2）"><svg viewBox="0 0 16 16"><path d="M2 2h12v12H2zm7.5 1.5v9h3v-9z"/></svg></button>
       <button class="chipbtn" id="bt-fit" title="看全曲（0）">全曲</button>
-      <button class="chipbtn" id="bt-pal" title="命令面板（⌘K）"><span class="kbd">⌘K</span> 命令</button>
-      <button class="chipbtn" id="bt-help" title="快捷键（?）">?</button>
+      <button class="chipbtn" id="bt-pal" title="命令面板（⌘K）"><span class="kbd">⌘K</span><span>命令</span></button>
+      <button class="chipbtn ico" id="bt-help" title="快捷键（?）">?</button>
     </div>
   </header>
 
   <div id="body">
     <aside id="browser">
-      <div class="ph">版本 <span class="act" id="bt-void" title="显示 / 隐藏作废的版本">隐藏作废</span></div>
+      <div class="ph"><span>版本</span><span class="act" id="bt-void" title="显示 / 隐藏作废的版本">隐藏作废</span></div>
       <div class="scroll" id="ver-list" style="flex:1.2"></div>
-      <div class="ph">轨道</div>
+      <div class="ph"><span>轨道</span></div>
       <div class="scroll" id="trk-list" style="flex:1"></div>
     </aside>
 
     <main id="center">
-      <div class="row" id="ov-row"><div class="hdr"><b>全曲</b><span>拖白框平移</span></div><canvas id="overview"></canvas></div>
-      <div class="row"><div class="hdr"><b>时间</b><span>上半拖动＝循环区</span></div><canvas id="ruler"></canvas></div>
-      <div class="row"><div class="hdr"><b>结构</b><span>1–9 跳段 · 双击放大</span></div><div class="lane-dom" id="arranger"></div></div>
-      <div class="row"><div class="hdr"><b>问题 · 标注</b><span>N / P 逐个 · 细线＝跨度长</span></div><div class="lane-dom" id="issuelane"></div></div>
+      <div class="row" id="ov-row"><div class="hdr" title="拖动白框平移视野，双击恢复全曲"><b>全曲概览</b><span class="hint-tag">NAV</span></div><canvas id="overview"></canvas></div>
+      <div class="row" id="ruler-row"><div class="hdr" title="上半拖动设置循环区，下半单击定位播放头"><b>时间尺</b><span class="hint-tag">LOOP</span></div><canvas id="ruler"></canvas></div>
+      <div class="row" id="arr-row"><div class="hdr" title="单击循环段落，双击放大，数字键 1–9 快速跳转"><b>曲式结构</b><span class="hint-tag">1–9</span></div><div class="lane-dom" id="arranger"></div></div>
+      <div class="row" id="iss-row"><div class="hdr" title="N / P 逐个切换问题，底部细线表示长跨度问题"><b>问题 · 标注</b><span class="hint-tag">N / P</span></div><div class="lane-dom" id="issuelane"></div></div>
       <div id="lanes"></div>
       <div id="drawer">
         <div class="grip" id="drawer-grip"></div>
@@ -58,7 +112,7 @@
           <button class="dtab" data-tab="mixer">混音台</button>
           <span class="sp"></span>
           <span id="dt-extra"></span>
-          <button class="dtab" id="dt-toggle" title="收起 / 展开（D）">▾</button>
+          <button class="dtab dt-collapse" id="dt-toggle" title="收起 / 展开（D）">▾</button>
         </div>
         <div class="dbody" id="dbody"><div class="dh" id="dh"></div><div class="dc" id="dc"></div></div>
       </div>
@@ -66,14 +120,18 @@
     </main>
 
     <aside id="inspector">
-      <div class="itabs"><button class="itab on" data-tab="issues">问题</button><button class="itab" data-tab="notes">标注</button><button class="itab" data-tab="info">详情</button></div>
+      <div class="itabs">
+        <button class="itab on" data-tab="issues">问题</button>
+        <button class="itab" data-tab="notes">标注</button>
+        <button class="itab" data-tab="info">详情</button>
+      </div>
       <div class="ibody" id="ibody"></div>
     </aside>
   </div>
 
   <footer id="statusbar">
     <span id="st-play">已停止</span><span id="st-view" class="mono"></span><span id="st-loop" class="mono"></span><span id="st-diff"></span>
-    <span class="sp"></span><span id="st-dec"></span><span id="st-save"></span><span class="muted">空格 播放 · V 换版本 · ⌘K 命令 · ? 快捷键</span>
+    <span class="sp"></span><span id="st-dec"></span><span id="st-save"></span><span class="muted">空格 播放 · V 切换 A/B · ⌘K 命令 · ? 快捷键</span>
   </footer>
 </div>
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e2533"/>
+      <stop offset="100%" stop-color="#0d1017"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9dc0ff"/>
+      <stop offset="100%" stop-color="#5d8ef7"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="20" y1="7" x2="25" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5c26b"/>
+      <stop offset="100%" stop-color="#de9638"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="url(#bg)" stroke="#334057" stroke-width="1.2"/>
+  <rect x="2.2" y="2.2" width="27.6" height="27.6" rx="6.5" stroke="#ffffff" stroke-opacity="0.06" stroke-width="0.8"/>
+  <!-- Left fader rail & bar -->
+  <rect x="7.5" y="7" width="3" height="18" rx="1.5" fill="#090c11"/>
+  <rect x="7.5" y="13.5" width="3" height="11.5" rx="1.5" fill="url(#accent)" fill-opacity="0.85"/>
+  <rect x="6.5" y="12" width="5" height="2.6" rx="1.1" fill="#e6eeff"/>
+  <!-- Center fader rail & bar (peak) -->
+  <rect x="14.5" y="7" width="3" height="18" rx="1.5" fill="#090c11"/>
+  <rect x="14.5" y="9" width="3" height="16" rx="1.5" fill="url(#accent)"/>
+  <rect x="13.5" y="7.8" width="5" height="2.6" rx="1.1" fill="#ffffff"/>
+  <!-- Right fader rail & amber master bar -->
+  <rect x="21.5" y="7" width="3" height="18" rx="1.5" fill="#090c11"/>
+  <rect x="21.5" y="15.5" width="3" height="9.5" rx="1.5" fill="#5cc8b8" fill-opacity="0.9"/>
+  <rect x="20.5" y="14" width="5" height="2.6" rx="1.1" fill="url(#amber)"/>
+</svg>
