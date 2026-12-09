@@ -473,46 +473,171 @@
       color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px;
     }
 
-    /* ---- SECTION 03: Sticky Architectural Craft Chapters ---- */
+    /* ---- SECTION 03: Interactive Craft & Systems Stage ---- */
     .craft-band {
-      padding: clamp(64px, 8vw, 120px) var(--edge);
+      padding: clamp(72px, 9vw, 132px) var(--edge);
       border-top: 1px solid var(--line);
       background: var(--bg-warm);
       scroll-margin-top: 64px;
     }
-    .craft-grid {
-      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: clamp(24px, 4vw, 60px); align-items: start;
+    .craft-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;
+      padding-bottom: clamp(24px, 3vw, 38px);
+      border-bottom: 1px solid var(--ink);
     }
-    .craft-sticky {
-      grid-column: 1 / 5;
-      position: sticky; top: 96px;
+    .craft-top h2 {
+      font: 300 clamp(44px, 6vw, 84px)/.92 var(--serif); letter-spacing: -.04em;
     }
-    .craft-sticky h2 {
-      font: 300 clamp(42px, 5vw, 72px)/.95 var(--serif); letter-spacing: -.04em;
-      margin-bottom: 18px;
+    .craft-top h2 em { color: var(--sage); }
+    .craft-top p {
+      max-width: 38ch; font-size: 13.5px; line-height: 1.8; color: var(--ink-2);
     }
-    .craft-sticky h2 em { color: var(--sage); }
-    .craft-sticky p { font-size: 13.5px; line-height: 1.85; color: var(--ink-2); max-width: 32ch; }
 
-    .craft-chapters { grid-column: 6 / 13; list-style: none; padding: 0; }
+    .craft-layout {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(28px, 4.5vw, 64px);
+      padding-top: clamp(28px, 3.6vw, 48px);
+      align-items: start;
+    }
+
+    /* Left Sticky Interactive System Stage */
+    .sys-stage {
+      grid-column: 1 / 7;
+      position: sticky; top: 88px;
+      aspect-ratio: 4 / 3.4;
+      background: var(--night);
+      color: #f4efe6;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .sys-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line-dark);
+      font: 500 10px/1 var(--mono); letter-spacing: .12em; color: #a79b8e;
+      text-transform: uppercase;
+    }
+    .sys-bar b { color: #f4efe6; font-weight: 500; }
+    .sys-canvas {
+      position: relative; flex: 1; min-height: 0;
+    }
+    .sys-pane {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity .45s var(--ease), transform .5s var(--ease);
+    }
+    .sys-pane.on { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    /* Pane 01: Voxel Rem Blueprint */
+    .rem-pane {
+      background: radial-gradient(circle at 50% 42%, #242934 0%, #12100e 100%);
+      gap: 16px;
+    }
+    .rem-blueprint {
+      width: min(260px, 68%); height: auto;
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .55));
+    }
+    .rem-swatches {
+      display: flex; align-items: center; gap: 14px;
+      font: 400 10px/1 var(--mono); letter-spacing: .08em; color: #bcb1a5;
+    }
+    .rem-swatches span { display: inline-flex; align-items: center; gap: 6px; }
+    .rem-swatches i { width: 10px; height: 10px; display: inline-block; border: 1px solid rgba(255,255,255,.25); }
+
+    /* Pane 02: Interactive Knife Angle Visualizer */
+    .knife-pane {
+      background: radial-gradient(circle at 50% 45%, #231d18 0%, #12100e 100%);
+      gap: 16px;
+    }
+    .knife-svg { width: min(300px, 84%); height: auto; cursor: ew-resize; }
+    .sys-slider-row {
+      width: min(320px, 86%);
+      display: flex; align-items: center; gap: 12px;
+      font: 400 10px/1 var(--mono); letter-spacing: .1em; color: #b5a99c;
+      text-transform: uppercase;
+    }
+    .sys-slider-row input[type=range] {
+      flex: 1; accent-color: var(--amber); cursor: pointer;
+    }
+
+    /* Pane 03: Live 17:45 Golden-Hour -> Blue-Hour Sky Scrubber */
+    .sky-pane {
+      justify-content: flex-end; padding: 0;
+      transition: background .25s linear;
+    }
+    .sky-scene { width: 100%; height: 100%; display: block; }
+    .sky-hud {
+      position: absolute; left: 20px; right: 20px; bottom: 18px;
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 14px;
+      background: rgba(18, 16, 14, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 240, 230, 0.16);
+      font: 500 10.5px/1 var(--mono); letter-spacing: .08em; color: #f4efe6;
+    }
+    .sky-hud input[type=range] { flex: 1; accent-color: var(--amber); cursor: pointer; }
+
+    /* Pane 04: Interactive 4-Page Zine Flipper */
+    .zine-pane {
+      background: radial-gradient(circle at 50% 45%, #221e1a 0%, #12100e 100%);
+      gap: 16px;
+    }
+    .zine-card {
+      width: min(300px, 82%); aspect-ratio: 4 / 3;
+      background: #f5f0e6; color: var(--ink);
+      padding: 18px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, .55);
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .zine-card-top {
+      display: flex; justify-content: space-between;
+      font: 500 9px/1 var(--mono); letter-spacing: .12em; color: var(--muted);
+      padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .zine-card h4 { font: 400 26px/1.05 var(--serif); letter-spacing: -.02em; }
+    .zine-card p { font-size: 11.5px; line-height: 1.65; color: var(--ink-2); }
+    .zine-tabs { display: flex; gap: 6px; }
+    .zine-tab {
+      padding: 6px 12px;
+      border: 1px solid rgba(245,240,230,.2);
+      color: #b5a99c; font: 500 10px/1 var(--mono); letter-spacing: .08em;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .zine-tab.on, .zine-tab:hover { background: var(--amber); border-color: var(--amber); color: #12100e; }
+
+    /* Right Interactive Chapter Selector */
+    .craft-chapters { grid-column: 7 / 13; list-style: none; padding: 0; }
     .craft-item {
-      padding: clamp(26px, 3.4vw, 42px) 0;
+      padding: clamp(20px, 2.6vw, 30px) 16px;
       border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: 72px 1fr; gap: 20px; align-items: start;
+      display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start;
+      cursor: pointer;
+      transition: background .25s var(--ease), padding-left .3s var(--ease);
     }
     .craft-item:last-child { border-bottom: 1px solid var(--line); }
+    .craft-item:hover { background: rgba(251, 248, 241, 0.55); }
+    .craft-item.on {
+      background: var(--surface);
+      padding-left: 22px;
+      box-shadow: inset 2px 0 0 var(--amber);
+    }
     .craft-num {
-      font: italic 300 32px/1 var(--serif); color: var(--amber);
+      font: italic 300 28px/1 var(--serif); color: var(--muted);
+      transition: color .25s;
     }
+    .craft-item.on .craft-num { color: var(--amber); }
     .craft-item h3 {
-      font: 400 clamp(24px, 2.4vw, 32px)/1.18 var(--serif); letter-spacing: -.01em;
-      margin-bottom: 10px;
+      font: 400 clamp(22px, 2.2vw, 28px)/1.18 var(--serif); letter-spacing: -.01em;
+      margin-bottom: 8px;
     }
-    .craft-item p { font-size: 14px; line-height: 1.85; color: var(--ink-2); }
+    .craft-item p { font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
     .craft-spec {
-      margin-top: 12px;
-      font: 400 10px/1.4 var(--mono); letter-spacing: .12em; color: var(--muted);
+      margin-top: 10px;
+      font: 400 9.5px/1.4 var(--mono); letter-spacing: .11em; color: var(--muted);
       text-transform: uppercase;
     }
 
@@ -549,7 +674,7 @@
       .hero-col-copy, .hero-col-plate,
       .stage-head-l, .stage-head-r,
       .plinth-col, .ledger-col,
-      .craft-sticky, .craft-chapters { grid-column: 1 / -1; position: static; }
+      .sys-stage, .craft-chapters { grid-column: 1 / -1; position: static; }
       .tb-nav { display: none; }
       .cinema-viewport { height: 520px; }
       .plinth-info { grid-template-columns: 1fr; }
@@ -733,45 +858,183 @@
       </div>
     </section>
 
-    <!-- Sticky Architectural Craft Chapters -->
+    <!-- Interactive Craft & Systems Stage -->
     <section class="craft-band" id="craft" aria-labelledby="craft-title">
-      <div class="craft-grid">
-        <div class="craft-sticky" data-reveal>
+      <header class="craft-top" data-reveal>
+        <div>
           <span class="kicker">03 / CRAFT &amp; SYSTEMS</span>
-          <h2 id="craft-title">Built to be<br /><em>inhabited.</em></h2>
-          <p>把「角色与她所处的空间」做成一座可推门走入、可亲手调饮、可留下实体感记忆的微型体素世界。</p>
+          <h2 id="craft-title">Built to be <em>inhabited.</em></h2>
+        </div>
+        <p>把「角色与她所处的空间」做成一座可推门走入、可亲手调饮、可留下实体感记忆的微型体素世界。点击右侧任一系统可实时交互预览。</p>
+      </header>
+
+      <div class="craft-layout">
+        <!-- Left Sticky Interactive Visual Stage -->
+        <div class="sys-stage" id="sys-stage">
+          <div class="sys-bar">
+            <span id="sys-bar-label"><b>01</b> · FINE-VOXEL REM RIG</span>
+            <span id="sys-bar-meta">3CM VOXEL LATTICE</span>
+          </div>
+          <div class="sys-canvas">
+            <!-- Pane 01: Voxel Rem Blueprint -->
+            <div class="sys-pane rem-pane on" data-pane="0">
+              <svg class="rem-blueprint" viewBox="0 0 220 220" fill="none" aria-label="Fine-Voxel Rem Blueprint">
+                <!-- Technical crosshair & scale grid -->
+                <g stroke="rgba(244,239,230,0.08)" stroke-width="1">
+                  <line x1="110" y1="10" x2="110" y2="210"/><line x1="20" y1="110" x2="200" y2="110"/>
+                  <rect x="30" y="16" width="160" height="188" stroke-dasharray="3 4"/>
+                </g>
+                <!-- Ruffled white maid headdress -->
+                <rect x="76" y="24" width="68" height="12" fill="#fcfdff"/>
+                <rect x="68" y="32" width="12" height="10" fill="#f07aa6"/>
+                <rect x="140" y="32" width="12" height="10" fill="#f07aa6"/>
+                <!-- Sky-blue short bob hair -->
+                <rect x="68" y="36" width="84" height="58" fill="#7ec4f6"/>
+                <rect x="62" y="48" width="12" height="44" fill="#69b0ea"/>
+                <rect x="146" y="48" width="12" height="44" fill="#69b0ea"/>
+                <!-- Fair skin face -->
+                <rect x="78" y="52" width="64" height="40" fill="#fde4d6"/>
+                <!-- Iconic asymmetrical bangs covering right eye (viewer's left) -->
+                <rect x="74" y="44" width="72" height="16" fill="#7ec4f6"/>
+                <rect x="74" y="56" width="38" height="24" fill="#72baf0"/>
+                <rect x="74" y="76" width="24" height="12" fill="#69b0ea"/>
+                <!-- Visible left eye (viewer's right) with crisp white highlight -->
+                <rect x="118" y="64" width="14" height="14" fill="#2c6cd6"/>
+                <rect x="118" y="62" width="15" height="4" fill="#1e212b"/>
+                <rect x="125" y="66" width="5" height="5" fill="#ffffff"/>
+                <!-- Soft blush & pink hairclip + flower -->
+                <rect x="128" y="80" width="10" height="5" fill="#f5a9b4"/>
+                <rect x="130" y="46" width="16" height="6" fill="#f07aa6"/>
+                <rect x="142" y="52" width="10" height="10" fill="#f68cb4"/>
+                <rect x="145" y="55" width="4" height="4" fill="#ffffff"/>
+                <!-- Collar & blue ribbon -->
+                <rect x="86" y="92" width="48" height="10" fill="#fcfdff"/>
+                <rect x="102" y="98" width="16" height="10" fill="#7ebcf2"/>
+                <!-- Maid dress & white apron -->
+                <rect x="72" y="102" width="76" height="62" fill="#1e212b"/>
+                <rect x="86" y="102" width="48" height="54" fill="#fcfdff"/>
+                <rect x="66" y="156" width="88" height="10" fill="#fcfdff"/>
+                <!-- Puffed sleeves & arms -->
+                <rect x="52" y="102" width="20" height="22" fill="#1e212b"/>
+                <rect x="54" y="124" width="16" height="8" fill="#fcfdff"/>
+                <rect x="56" y="132" width="12" height="14" fill="#fde4d6"/>
+                <rect x="148" y="102" width="20" height="22" fill="#1e212b"/>
+                <rect x="150" y="124" width="16" height="8" fill="#fcfdff"/>
+                <rect x="152" y="132" width="12" height="14" fill="#fde4d6"/>
+                <!-- White stockings & black Mary Janes -->
+                <rect x="86" y="166" width="16" height="24" fill="#f4f7fc"/>
+                <rect x="118" y="166" width="16" height="24" fill="#f4f7fc"/>
+                <rect x="84" y="190" width="20" height="10" fill="#1e212b"/>
+                <rect x="116" y="190" width="20" height="10" fill="#1e212b"/>
+              </svg>
+              <div class="rem-swatches">
+                <span><i style="background:#7ec4f6"></i>HAIR #7EC4F6</span>
+                <span><i style="background:#f07aa6"></i>CLIP #F07AA6</span>
+                <span><i style="background:#1e212b"></i>DRESS #1E212B</span>
+                <span><i style="background:#fcfdff"></i>APRON #FCFDFF</span>
+              </div>
+            </div>
+
+            <!-- Pane 02: Interactive Knife Cut Angle -->
+            <div class="sys-pane knife-pane" data-pane="1">
+              <svg class="knife-svg" viewBox="0 0 320 200" fill="none">
+                <rect x="28" y="152" width="264" height="18" fill="#6b4e35" stroke="rgba(255,255,255,.15)"/>
+                <g id="knife-left">
+                  <path d="M96 150 C96 92, 132 58, 160 58 L160 150 Z" fill="#6f9e4a" stroke="#1b1714" stroke-width="2"/>
+                  <path d="M110 144 C110 100, 138 72, 160 72 L160 144 Z" fill="#eef2d8"/>
+                </g>
+                <g id="knife-right">
+                  <path d="M160 58 C188 58, 224 92, 224 150 L160 150 Z" fill="#6f9e4a" stroke="#1b1714" stroke-width="2"/>
+                  <path d="M160 72 C182 72, 210 100, 210 144 L160 144 Z" fill="#eef2d8"/>
+                </g>
+                <line id="knife-blade" x1="160" y1="22" x2="160" y2="166" stroke="#f5c26b" stroke-width="2.5" stroke-dasharray="5 4"/>
+              </svg>
+              <div class="sys-slider-row">
+                <span>SLICE OFFSET</span>
+                <input id="knife-range" type="range" min="-28" max="28" value="0" />
+                <span id="knife-readout">50 / 50%</span>
+              </div>
+            </div>
+
+            <!-- Pane 03: Live 17:45 Golden-Hour -> Blue-Hour Sky Scrubber -->
+            <div class="sys-pane sky-pane" id="sky-pane" data-pane="2">
+              <svg class="sky-scene" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop id="sky-top" offset="0%" stop-color="#3c4c6e"/>
+                    <stop id="sky-mid" offset="56%" stop-color="#d47a3e"/>
+                    <stop id="sky-bot" offset="100%" stop-color="#f5c589"/>
+                  </linearGradient>
+                </defs>
+                <rect width="480" height="320" fill="url(#sky-grad)"/>
+                <circle id="sky-sun" cx="136" cy="148" r="28" fill="#fff0cc" opacity="0.92"/>
+                <!-- Café silhouette -->
+                <rect x="0" y="218" width="480" height="102" fill="#181412"/>
+                <rect x="172" y="114" width="186" height="108" fill="#231c18" stroke="#3c3029"/>
+                <rect id="cafe-glow" x="192" y="142" width="146" height="62" fill="#ffca7a" opacity="0.72"/>
+                <rect x="164" y="104" width="202" height="14" fill="#3a2d25"/>
+                <line x1="240" y1="142" x2="240" y2="204" stroke="#231c18" stroke-width="4"/>
+                <line x1="290" y1="142" x2="290" y2="204" stroke="#231c18" stroke-width="4"/>
+                <!-- Street lantern -->
+                <rect x="92" y="146" width="4" height="76" fill="#2d2520"/>
+                <circle id="lantern-glow" cx="94" cy="144" r="14" fill="#ffd28a" opacity="0.55"/>
+                <circle cx="94" cy="144" r="4" fill="#fff6df"/>
+              </svg>
+              <div class="sky-hud">
+                <span id="sky-time">17:45</span>
+                <input id="sky-range" type="range" min="0" max="100" value="48" aria-label="Time of day slider" />
+                <span id="sky-kelvin">2650K</span>
+              </div>
+            </div>
+
+            <!-- Pane 04: Interactive 4-Page Zine Flipper -->
+            <div class="sys-pane zine-pane" data-pane="3">
+              <div class="zine-card" id="zine-card">
+                <div class="zine-card-top"><span id="zp-num">PAGE 01 / 04</span><span id="zp-tag">COVER</span></div>
+                <h4 id="zp-title">COOL Corner<br /><em>Craft Zine</em></h4>
+                <p id="zp-desc">自动抓取成品杯 3D 特写、日期与配方编号，装订成一份可收藏的街角冷饮刊物封面。</p>
+              </div>
+              <div class="zine-tabs" role="group" aria-label="Zine pages">
+                <button class="zine-tab on" data-zp="0" type="button">P.01 Cover</button>
+                <button class="zine-tab" data-zp="1" type="button">P.02 Radar</button>
+                <button class="zine-tab" data-zp="2" type="button">P.03 35mm</button>
+                <button class="zine-tab" data-zp="3" type="button">P.04 QR</button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <ol class="craft-chapters">
-          <li class="craft-item" data-reveal>
+        <!-- Right Interactive Chapter Selector -->
+        <ol class="craft-chapters" id="craft-chapters">
+          <li class="craft-item on" data-sys="0" data-label="01 · FINE-VOXEL REM RIG" data-meta="3CM VOXEL LATTICE">
             <span class="craft-num">01</span>
             <div>
               <h3>Fine-Voxel Rem Barista</h3>
-              <p>以 3cm 精细体素重塑掌勺主角蕾姆：水蓝色不对称侧分刘海、深蓝左眼高光、粉色发夹与小花饰，搭配黑白荷叶边女仆装与随步伐轻弹的发箍，与店面建筑共用同一套体素光影引擎。</p>
+              <p>以 3cm 精细体素重塑蕾姆：水蓝色不对称刘海、粉色发饰、黑白荷叶边女仆装与随步伐轻弹的发箍。</p>
               <p class="craft-spec">3cm Voxel Lattice · Articulated Limbs · Bouncy Headdress</p>
             </div>
           </li>
-          <li class="craft-item" data-reveal>
+          <li class="craft-item" data-sys="1" data-label="02 · KNIFE &amp; VOLUME SOLVER" data-meta="FINITE SWEEP CUT">
             <span class="craft-num">02</span>
             <div>
               <h3>Manual Knife &amp; Fluid Simulation</h3>
-              <p>从货箱取出任意品种的水果、水槽冲洗、在木砧板上手动落刀切分，再投入搅拌机实时混合色彩、颗粒与五维风味曲线——每一刀的角度和比例都会真实保留到成品杯中。</p>
+              <p>砧板手动落刀切分水果并守恒体积，将每一刀的切割比例实时带入搅拌机混合色票与五维风味曲线。</p>
               <p class="craft-spec">Finite Knife Sweep · Volume Conservation · 5-Axis Flavor Model</p>
             </div>
           </li>
-          <li class="craft-item" data-reveal>
+          <li class="craft-item" data-sys="2" data-label="03 · GOLDEN-HOUR HDR SKY" data-meta="16:30 → 19:30 LIVE">
             <span class="craft-num">03</span>
             <div>
               <h3>17:45 Golden-Hour Living Street</h3>
-              <p>WebGL2 HDR 管线与连续日落滑块驱动整个街角：推门走出吧台可以抚摸咖啡馆小猫、惊起麻雀、坐在喷泉长椅上品饮，听风吹树叶沙沙作响，把夕阳慢慢滑入蓝调时刻。</p>
+              <p>WebGL2 HDR 管线配合连续日落滑块：推门走上街角撸猫、惊雀、坐长椅，把夕阳滑入蓝调黄昏。</p>
               <p class="craft-spec">WebGL2 HDR · Bloom Pipeline · Continuous Time-of-Day</p>
             </div>
           </li>
-          <li class="craft-item" data-reveal>
+          <li class="craft-item" data-sys="3" data-label="04 · 4-PAGE ZINE STUDIO" data-meta="QR RECIPE CODEC">
             <span class="craft-num">04</span>
             <div>
               <h3>4-Page Craft Zine &amp; QR Replay</h3>
-              <p>制作全程自动在 3D 场景内抓拍定格，结束时装订为包含封面、植物标本与风味雷达、35mm 接触印相与二维码版权页的四页手工志——任何人扫码即可在 3D 中复现你的同一杯配方。</p>
+              <p>制作全程自动抓拍 35mm 接触印相，装订成四页手工志导出高清长图，扫码即可在 3D 中复现同一杯配方。</p>
               <p class="craft-spec">Archival Zine Export · 35mm Contact Sheet · Lossless URL Codec</p>
             </div>
           </li>
@@ -1084,6 +1347,106 @@
         }
       })
       .catch(() => {});
+
+    // ---- 4. Interactive Craft & Systems Stage ----
+    const craftItems = [...document.querySelectorAll('.craft-item')];
+    const sysPanes = [...document.querySelectorAll('.sys-pane')];
+    const sysLabel = document.getElementById('sys-bar-label');
+    const sysMeta = document.getElementById('sys-bar-meta');
+
+    function setSystem(idx) {
+      craftItems.forEach((it, i) => it.classList.toggle('on', i === idx));
+      sysPanes.forEach((p, i) => p.classList.toggle('on', i === idx));
+      const cur = craftItems[idx];
+      if (cur) {
+        const parts = (cur.dataset.label || '').split(' · ');
+        sysLabel.innerHTML = `<b>${parts[0] || ''}</b> · ${parts[1] || ''}`;
+        sysMeta.textContent = cur.dataset.meta || '';
+      }
+    }
+    craftItems.forEach((it, i) => {
+      it.addEventListener('click', () => setSystem(i));
+      it.addEventListener('mouseenter', () => setSystem(i));
+    });
+
+    // Pane 02: Knife Slice Offset Visualizer
+    const knifeRange = document.getElementById('knife-range');
+    const knifeBlade = document.getElementById('knife-blade');
+    const knifeLeft = document.getElementById('knife-left');
+    const knifeRight = document.getElementById('knife-right');
+    const knifeReadout = document.getElementById('knife-readout');
+    knifeRange.addEventListener('input', () => {
+      const v = Number(knifeRange.value);
+      const x = 160 + v;
+      knifeBlade.setAttribute('x1', x);
+      knifeBlade.setAttribute('x2', x);
+      const sep = Math.min(18, Math.abs(v) * 0.4 + 4);
+      knifeLeft.setAttribute('transform', `translate(${-sep}, 0)`);
+      knifeRight.setAttribute('transform', `translate(${sep}, 0)`);
+      const pctL = Math.round(50 + (v / 28) * 26);
+      knifeReadout.textContent = `${pctL} / ${100 - pctL}%`;
+    });
+
+    // Pane 03: Live 16:30 -> 19:30 Sky Scrubber
+    const skyRange = document.getElementById('sky-range');
+    const skyTop = document.getElementById('sky-top');
+    const skyMid = document.getElementById('sky-mid');
+    const skyBot = document.getElementById('sky-bot');
+    const skySun = document.getElementById('sky-sun');
+    const cafeGlow = document.getElementById('cafe-glow');
+    const lanternGlow = document.getElementById('lantern-glow');
+    const skyTime = document.getElementById('sky-time');
+    const skyKelvin = document.getElementById('sky-kelvin');
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const lerpHex = (h1, h2, t) => {
+      const p = (h, i) => parseInt(h.slice(i, i + 2), 16);
+      const r = Math.round(lerp(p(h1, 1), p(h2, 1), t));
+      const g = Math.round(lerp(p(h1, 3), p(h2, 3), t));
+      const b = Math.round(lerp(p(h1, 5), p(h2, 5), t));
+      return `rgb(${r},${g},${b})`;
+    };
+    function updateSky(v) {
+      const t = v / 100;
+      const mins = Math.round(16 * 60 + 30 + t * 180);
+      skyTime.textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+      skyKelvin.textContent = `${Math.round(t < 0.5 ? lerp(4200, 2600, t * 2) : lerp(2600, 6800, (t - 0.5) * 2))}K`;
+      if (t < 0.5) {
+        const k = t * 2;
+        skyTop.setAttribute('stop-color', lerpHex('#5d89b8', '#3c4c6e', k));
+        skyMid.setAttribute('stop-color', lerpHex('#e8b27c', '#d47a3e', k));
+        skyBot.setAttribute('stop-color', lerpHex('#fce3b8', '#f5c589', k));
+      } else {
+        const k = (t - 0.5) * 2;
+        skyTop.setAttribute('stop-color', lerpHex('#3c4c6e', '#0d1528', k));
+        skyMid.setAttribute('stop-color', lerpHex('#d47a3e', '#263352', k));
+        skyBot.setAttribute('stop-color', lerpHex('#f5c589', '#5a4966', k));
+      }
+      skySun.setAttribute('cy', String(lerp(92, 232, t)));
+      skySun.setAttribute('opacity', String(Math.max(0, 1 - t * 1.15)));
+      cafeGlow.setAttribute('opacity', String(lerp(0.35, 0.96, t)));
+      lanternGlow.setAttribute('opacity', String(lerp(0.15, 0.92, t)));
+    }
+    skyRange.addEventListener('input', () => updateSky(Number(skyRange.value)));
+    updateSky(48);
+
+    // Pane 04: 4-Page Zine Flipper
+    const ZINE_PAGES = [
+      { num: 'PAGE 01 / 04', tag: 'COVER', title: 'COOL Corner<br/><em>Craft Zine</em>', desc: '自动抓取成品杯 3D 特写、日期与配方编号，装订成一份可收藏的街角冷饮刊物封面。' },
+      { num: 'PAGE 02 / 04', tag: 'SPECIMENS', title: 'Botanical <em>Specimens</em>', desc: '列出本杯使用的水果品种编号、果皮/果肉色票与五维风味雷达数值。' },
+      { num: 'PAGE 03 / 04', tag: '35MM FILM', title: 'Making-Of <em>Contact Sheet</em>', desc: '以 35mm 胶片接触印相形式回放冲洗、落刀、搅拌与装杯四个真实 3D 抓拍瞬间。' },
+      { num: 'PAGE 04 / 04', tag: 'QR COLOPHON', title: 'Scan to <em>Replay 3D</em>', desc: '将完整多水果配方无损编码进二维码与链接，扫码即可在 3D 工坊里复现同一杯特调。' }
+    ];
+    const zTabs = [...document.querySelectorAll('.zine-tab')];
+    zTabs.forEach((b, i) => b.addEventListener('click', () => {
+      zTabs.forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const p = ZINE_PAGES[i];
+      document.getElementById('zp-num').textContent = p.num;
+      document.getElementById('zp-tag').textContent = p.tag;
+      document.getElementById('zp-title').innerHTML = p.title;
+      document.getElementById('zp-desc').textContent = p.desc;
+    }));
   </script>
 </body>
 </html>
