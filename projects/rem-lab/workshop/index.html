@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com" crossorigin />
   <link rel="preconnect" href="https://furinaaa-cancan.github.io" crossorigin />
+  <script type="importmap">{"imports":{"three":"../3d/viewer/lib/three.module.min.js"}}</script>
   <style>
     :root {
       --bg: #f5f0e6;
@@ -360,28 +361,40 @@
     .plinth-stage {
       position: relative;
       aspect-ratio: 4 / 3.5;
-      background: radial-gradient(circle at 50% 48%, #fbf8f1 0%, #e7decb 100%);
+      background: radial-gradient(circle at 50% 46%, #fdfbf5 0%, #e6dcc8 100%);
       border: 1px solid var(--line);
-      display: grid; place-items: center;
       overflow: hidden;
-      perspective: 800px;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .plinth-stage:active { cursor: grabbing; }
+    .plinth-stage canvas {
+      display: block; width: 100%; height: 100%;
     }
     .plinth-code {
-      position: absolute; top: 16px; left: 18px;
+      position: absolute; top: 16px; left: 18px; z-index: 2; pointer-events: none;
       font: 500 10px/1 var(--mono); letter-spacing: .12em; color: var(--muted);
     }
     .plinth-fam {
-      position: absolute; top: 16px; right: 18px;
+      position: absolute; top: 16px; right: 18px; z-index: 2; pointer-events: none;
       font: 500 10px/1 var(--mono); letter-spacing: .12em; color: var(--sage);
       text-transform: uppercase;
     }
-    .plinth-stage img {
-      width: 68%; height: 68%; object-fit: contain;
-      filter: drop-shadow(0 22px 26px rgba(27, 23, 20, 0.2));
-      transition: transform .45s var(--ease), opacity .28s ease;
-      will-change: transform;
+    .plinth-hint {
+      position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 2; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: center;
+      font: 400 9.5px/1 var(--mono); letter-spacing: .1em; color: var(--muted);
+      text-transform: uppercase;
     }
-    .plinth-stage img.swap { opacity: 0; transform: scale(0.92); }
+    .plinth-loading {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      display: grid; place-items: center;
+      font: 400 10px/1 var(--mono); letter-spacing: .14em; color: var(--muted);
+      text-transform: uppercase;
+      opacity: 0; transition: opacity .2s;
+    }
+    .plinth-stage.loading .plinth-loading { opacity: 1; }
 
     .plinth-info {
       display: grid; grid-template-columns: 1fr 142px; gap: 18px; align-items: center;
@@ -676,7 +689,8 @@
           <div class="plinth-stage" id="plinth-stage">
             <span class="plinth-code" id="pl-code">ST-01</span>
             <span class="plinth-fam" id="pl-fam">STRAWBERRY</span>
-            <img id="pl-img" src="https://furinaaa-cancan.github.io/voxel-cold-workshop/atlas/thumbs/ST-01_florida_brilliance.webp" alt="Voxel fruit specimen" />
+            <span class="plinth-loading">Loading 3D GLB…</span>
+            <span class="plinth-hint"><span>Drag to rotate 360°</span><span>Real-time 3D GLB</span></span>
           </div>
 
           <div class="plinth-info">
@@ -778,7 +792,10 @@
     </div>
   </footer>
 
-  <script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from '../3d/viewer/lib/loaders/GLTFLoader.js';
+
     // ---- 1. Scroll Progress, Reveal & Dark-Header Sync ----
     const progressEl = document.querySelector('.progress-bar i');
     const stageEl = document.getElementById('live-stage');
@@ -832,11 +849,10 @@
       btnExpand.textContent = document.fullscreenElement === shell ? 'Exit Fullscreen ↙' : 'Fullscreen ↗';
     });
 
-    // ---- 3. Interactive Botanical Specimen Plinth + Morphing SVG Radar ----
+    // ---- 3. Real-Time Retina 3D GLB Botanical Specimen Plinth + Live SVG Radar ----
     const ATLAS = 'https://furinaaa-cancan.github.io/voxel-cold-workshop/atlas/';
     const ledger = document.getElementById('ledger-list');
     const plinthStage = document.getElementById('plinth-stage');
-    const plImg = document.getElementById('pl-img');
     const plCode = document.getElementById('pl-code');
     const plFam = document.getElementById('pl-fam');
     const plName = document.getElementById('pl-name');
@@ -845,14 +861,137 @@
     const radarPoly = document.getElementById('radar-poly');
     const filterBtns = [...document.querySelectorAll('.af-btn')];
 
-    // Subtle 3D tilt parallax on the specimen plinth
-    plinthStage.addEventListener('mousemove', (e) => {
+    // Setup crisp Retina Three.js studio stage
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    plinthStage.prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, 4 / 3.5, 0.1, 40);
+    camera.position.set(0, 0.55, 3.35);
+    camera.lookAt(0, 0, 0);
+
+    // 3-point warm museum lighting
+    scene.add(new THREE.HemisphereLight(0xfff9f0, 0xd8cbb8, 1.15));
+    const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.55);
+    keyLight.position.set(3.2, 4.8, 4.0);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xc2dfff, 0.72);
+    rimLight.position.set(-3.8, 2.4, -3.0);
+    scene.add(rimLight);
+    const fillLight = new THREE.DirectionalLight(0xffdfc4, 0.45);
+    fillLight.position.set(-2.5, -1.2, 2.5);
+    scene.add(fillLight);
+
+    // Soft grounded shadow disc
+    const shadowCanvas = document.createElement('canvas');
+    shadowCanvas.width = 128; shadowCanvas.height = 128;
+    const sctx = shadowCanvas.getContext('2d');
+    const sg = sctx.createRadialGradient(64, 64, 4, 64, 64, 60);
+    sg.addColorStop(0, 'rgba(27,23,20,0.22)');
+    sg.addColorStop(0.6, 'rgba(27,23,20,0.08)');
+    sg.addColorStop(1, 'rgba(27,23,20,0)');
+    sctx.fillStyle = sg; sctx.fillRect(0, 0, 128, 128);
+    const shadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.75, 1.75),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false })
+    );
+    shadowMesh.rotation.x = -Math.PI / 2;
+    shadowMesh.position.y = -0.82;
+    scene.add(shadowMesh);
+
+    const pedestal = new THREE.Group();
+    scene.add(pedestal);
+
+    function resizePlinth() {
       const r = plinthStage.getBoundingClientRect();
-      const dx = ((e.clientX - r.left) / r.width - 0.5) * 14;
-      const dy = ((e.clientY - r.top) / r.height - 0.5) * -14;
-      plImg.style.transform = `rotateY(${dx}deg) rotateX(${dy}deg) scale(1.04)`;
+      if (r.width < 1 || r.height < 1) return;
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / r.height;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resizePlinth).observe(plinthStage);
+    resizePlinth();
+
+    // Drag-to-rotate 360° with smooth inertia (never intercepts page wheel scroll!)
+    let dragging = false, lastX = 0, lastY = 0;
+    let targetYaw = 0.45, targetPitch = 0.14;
+    let curYaw = 0.45, curPitch = 0.14;
+    plinthStage.addEventListener('pointerdown', (e) => {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      plinthStage.setPointerCapture(e.pointerId);
     });
-    plinthStage.addEventListener('mouseleave', () => { plImg.style.transform = ''; });
+    plinthStage.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      targetYaw += (e.clientX - lastX) * 0.011;
+      targetPitch = Math.max(-0.85, Math.min(0.85, targetPitch + (e.clientY - lastY) * 0.009));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    const endDrag = () => { dragging = false; };
+    plinthStage.addEventListener('pointerup', endDrag);
+    plinthStage.addEventListener('pointercancel', endDrag);
+
+    let plinthVisible = true;
+    new IntersectionObserver((es) => { plinthVisible = es[0].isIntersecting; }, { threshold: 0.02 }).observe(plinthStage);
+
+    let lastT = performance.now();
+    function tick3D(now) {
+      requestAnimationFrame(tick3D);
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      if (!plinthVisible) return;
+      if (!dragging) targetYaw += dt * 0.42;
+      curYaw += (targetYaw - curYaw) * 0.12;
+      curPitch += (targetPitch - curPitch) * 0.12;
+      pedestal.rotation.y = curYaw;
+      pedestal.rotation.x = curPitch;
+      pedestal.position.y = Math.sin(now * 0.0018) * 0.035;
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(tick3D);
+
+    const gltfLoader = new GLTFLoader();
+    const modelCache = new Map();
+    let loadSeq = 0;
+    let activeModel = null;
+
+    function mountModel(group) {
+      if (activeModel) pedestal.remove(activeModel);
+      activeModel = group;
+      pedestal.add(group);
+      plinthStage.classList.remove('loading');
+    }
+
+    function loadFruitGLB(id) {
+      const seq = ++loadSeq;
+      if (modelCache.has(id)) {
+        mountModel(modelCache.get(id));
+        return;
+      }
+      plinthStage.classList.add('loading');
+      gltfLoader.load(
+        ATLAS + 'models/' + encodeURIComponent(id) + '.glb',
+        (gltf) => {
+          const root = new THREE.Group();
+          const obj = gltf.scene;
+          const box = new THREE.Box3().setFromObject(obj);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 1.48 / maxDim;
+          obj.scale.setScalar(scale);
+          obj.position.sub(center.multiplyScalar(scale));
+          root.add(obj);
+          modelCache.set(id, root);
+          if (seq === loadSeq) mountModel(root);
+        },
+        undefined,
+        () => { if (seq === loadSeq) plinthStage.classList.remove('loading'); }
+      );
+    }
 
     const FALLBACK = [
       { id: 'ST-01_florida_brilliance', family: 'strawberry', name: 'Florida Brilliance', ripe: '亮红', note: '中等大小，轮廓稳定的亮红锥形。', skin: ['#A94443','#B95250','#C9675D'], flesh: ['#dc7f7e','#e2918a'], flavor: { sweet: 76, tart: 41, creamy: 36, fresh: 80, exotic: 15 } },
@@ -862,7 +1001,6 @@
     ];
 
     let allFruits = [];
-    let currentList = FALLBACK;
     let currentFam = 'featured';
 
     const ANGLES = [-90, -18, 54, 126, 198].map(d => d * Math.PI / 180);
@@ -885,14 +1023,7 @@
       const colors = [...(f.skin || []).slice(0, 3), ...(f.flesh || []).slice(0, 2)];
       plSwatches.innerHTML = colors.map(c => `<i style="background:${c}" title="${c}"></i>`).join('') + `<span>${f.ripe || ''}</span>`;
       updateRadar(f.flavor);
-      const nextSrc = ATLAS + 'thumbs/' + encodeURIComponent(f.id) + '.webp';
-      if (plImg.src !== nextSrc) {
-        plImg.classList.add('swap');
-        const tmp = new Image();
-        tmp.onload = () => { plImg.src = nextSrc; plImg.alt = f.name || ''; plImg.classList.remove('swap'); };
-        tmp.onerror = () => { plImg.classList.remove('swap'); };
-        tmp.src = nextSrc;
-      }
+      loadFruitGLB(f.id);
     }
 
     function pickList(fam) {
@@ -916,7 +1047,6 @@
     }
 
     function renderLedger(list) {
-      currentList = list;
       ledger.innerHTML = '';
       list.forEach((f, idx) => {
         const li = document.createElement('li');
