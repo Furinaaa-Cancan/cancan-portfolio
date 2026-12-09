@@ -4,310 +4,405 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>3D Cold Drinks Workshop — REM Lab</title>
-  <meta name="description" content="REM Lab 互动作品：蕾姆的体素冷饮工坊（COOL Corner）——456 款植物学体素水果、手动切果与搅拌、黄昏街角漫游与四页手工志导出。" />
+  <meta name="description" content="REM Lab 互动作品：蕾姆的体素冷饮工坊（COOL Corner）——456 款植物学体素水果、手动切果与搅拌、黄昏街角漫游与四页手工志。" />
   <link rel="icon" type="image/svg+xml" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/393a225ffac07341/assets/favicon.svg" />
+  <link rel="preconnect" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com" crossorigin />
   <style>
     :root {
-      --paper: #f2f5ee;
-      --sage-bg: #e4ecdd;
-      --ink: #17231e;
-      --muted: #52645c;
-      --line: rgba(23, 35, 30, 0.14);
-      --accent: #3d72c4;
-      --rem: #7ec4f6;
-      --dark: #0e1218;
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
-      --serif: Georgia, "Times New Roman", serif;
-      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --paper: #eeeae2;
+      --ink: #182a3b;
+      --night: #0d141d;
+      --mist: #7a8792;
+      --blue: #94b0e8;
+      --line: #1c35462b;
+      --edge: clamp(22px, 4.4vw, 84px);
+      --display: "Bodoni 72", Didot, Georgia, "Times New Roman", serif;
+      --ease: cubic-bezier(.2, .75, .2, 1);
+      --nav-height: 76px;
+      --nav-bg: #eeeae2e8;
+      --nav-ink: #182a3b;
+      color-scheme: light;
     }
     * { box-sizing: border-box; }
-    html, body {
+    html { scroll-behavior: smooth; }
+    body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font: 14px/1.65 var(--font);
+      font-family: Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
+    h1, h2, h3, p, figure { margin: 0; }
+    em { font-style: italic; font-weight: 400; }
+    ::selection { background: #799bdd66; }
 
-    .top-nav {
-      position: sticky; top: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 14px clamp(18px, 4vw, 48px);
-      background: rgba(242, 245, 238, 0.88);
-      backdrop-filter: blur(12px);
+    /* ---- Fixed Editorial Nav (identical to DISEASE) ---- */
+    .film-nav {
+      position: fixed; inset: 0 0 auto; z-index: 40;
+      height: var(--nav-height);
+      display: flex; gap: 24px; align-items: center; justify-content: space-between;
+      padding: 0 var(--edge);
+      background: var(--nav-bg);
+      color: var(--nav-ink);
+      border-bottom: 1px solid #81909b22;
+      backdrop-filter: blur(20px);
+      transition: background .35s, color .35s;
+    }
+    html[data-zone="dark"] { --nav-bg: #0d141de8; --nav-ink: #edeae2; }
+    .nav-mark { font-weight: 700; letter-spacing: -.06em; font-size: 19px; }
+    .nav-mark span {
+      display: block; font-size: 7px; letter-spacing: .08em;
+      font-weight: 400; opacity: .5; margin-top: 4px;
+    }
+    .film-nav nav { display: flex; align-items: center; gap: 32px; }
+    .film-nav nav a {
+      position: relative; white-space: nowrap;
+      font-size: 10px; letter-spacing: .05em; opacity: .5;
+      padding: 14px 0; transition: opacity .3s;
+    }
+    .film-nav nav i { font-style: normal; font-size: 8px; margin-right: 7px; opacity: .7; }
+    .film-nav nav a::after {
+      position: absolute; content: ""; bottom: 5px; left: 0; right: 0;
+      background: currentColor; height: 1px;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .5s var(--ease);
+    }
+    .film-nav nav a:hover, .film-nav nav a[aria-current="true"] { opacity: 1; }
+    .film-nav nav a:hover::after, .film-nav nav a[aria-current="true"]::after { transform: scaleX(1); }
+    .nav-back {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      flex-shrink: 0; min-height: 40px; padding: 10px 13px;
+      border: 1px solid #81909b55;
+      font-size: 9px; letter-spacing: .06em; white-space: nowrap;
+      transition: background .25s;
+    }
+    .nav-back span { font-size: 16px; line-height: 1; }
+    .nav-back:hover { background: #81909b18; }
+
+    /* ---- Hero Sequence (Archival Paper Split) ---- */
+    .hero-section {
+      padding: calc(var(--nav-height) + clamp(24px, 3.2vw, 44px)) var(--edge) clamp(48px, 6vw, 84px);
+    }
+    .hero-topline {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 9px; letter-spacing: .12em; color: var(--mist);
+      text-transform: uppercase;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: center;
+      padding-top: clamp(28px, 4vw, 54px);
+    }
+    .cover-plate img {
+      display: block; width: 100%; height: auto;
+      box-shadow: 0 28px 60px -30px #182a3b66;
+    }
+    .cover-plate figcaption {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding-top: 12px;
+      font-size: 11px; color: #536d80;
+    }
+    .cover-plate figcaption a {
+      font-size: 10px; letter-spacing: .06em;
+      border-bottom: 1px solid #536d8055; padding-bottom: 2px;
+    }
+    .cover-plate figcaption a:hover { color: var(--ink); border-color: var(--ink); }
+
+    .hero-info .eyebrow {
+      font-size: 10px; letter-spacing: .12em; color: var(--mist);
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .hero-info h1 {
+      font: 400 clamp(44px, 5.2vw, 76px)/.95 var(--display);
+      letter-spacing: -.05em;
+    }
+    .hero-tagline {
+      margin-top: 20px;
+      font: italic 400 clamp(18px, 1.8vw, 24px)/1.4 var(--display);
+      color: #4f6474;
+    }
+    .hero-credits {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+      margin: 28px 0 32px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
-    .nav-mark {
-      text-decoration: none;
-      font: 600 12px/1.2 var(--font);
-      letter-spacing: .12em;
-      display: flex; flex-direction: column;
+    .hero-credits dt {
+      font-size: 8px; letter-spacing: .12em; color: var(--mist);
+      text-transform: uppercase; margin-bottom: 6px;
     }
-    .nav-mark span {
-      font: 500 9px/1.4 var(--mono);
-      letter-spacing: .1em;
-      color: var(--muted);
-    }
-    .nav-links {
-      display: flex; align-items: center; gap: 24px;
-      font: 500 11px/1 var(--mono);
-      letter-spacing: .08em;
-    }
-    .nav-links a { text-decoration: none; color: var(--muted); }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-links i { font-style: normal; margin-right: 6px; opacity: .55; }
-    .nav-back {
-      text-decoration: none;
-      font: 600 11px/1 var(--mono);
-      letter-spacing: .08em;
-      padding: 7px 12px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      transition: background .15s, border-color .15s;
-    }
-    .nav-back:hover { background: var(--sage-bg); border-color: rgba(23,35,30,.3); }
+    .hero-credits dd { margin: 0; font-size: 13px; font-weight: 500; }
 
-    .wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: clamp(28px, 4vw, 56px) clamp(18px, 4vw, 48px) 80px;
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 13px 22px;
+      background: var(--ink); color: var(--paper);
+      font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+      transition: background .25s, transform .25s var(--ease);
+    }
+    .btn-primary:hover { background: #263f57; }
+    .btn-link {
+      font-size: 11px; letter-spacing: .06em;
+      padding: 8px 0; border-bottom: 1px solid var(--line);
+      transition: border-color .25s;
+    }
+    .btn-link:hover { border-color: var(--ink); }
+
+    /* ---- Dark Interactive Stage (identical architecture to DISEASE #sound-lab) ---- */
+    .stage-zone {
+      position: relative; z-index: 5;
+      padding: clamp(36px, 4.5vw, 60px) var(--edge) clamp(48px, 6vw, 76px);
+      background: var(--night);
+      color: #e9e7df;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -25px 60px -35px #0a172a66;
+      scroll-margin-top: calc(var(--nav-height) - 1px);
+      --line: #ffffff20;
+    }
+    .section-kicker {
+      display: flex; justify-content: space-between; gap: 24px;
+      font-size: 9px; letter-spacing: .12em; color: #8294a4;
+      text-transform: uppercase;
+    }
+    .stage-intro {
+      display: grid; grid-template-columns: 1fr 1fr; align-items: end;
+      gap: 7vw; padding: 28px 0 28px;
+    }
+    .stage-intro h2 {
+      font: 400 clamp(48px, 5.8vw, 86px)/.92 var(--display);
+      letter-spacing: -.055em;
+    }
+    .stage-intro h2 em { color: #a5bbdb; }
+    .stage-summary > p {
+      font-size: 13px; line-height: 1.9; color: #b7c4cf;
+    }
+    .stage-summary dl {
+      display: flex; gap: 3.2vw; margin: 22px 0 0;
+    }
+    .stage-summary dl > div { display: flex; flex-direction: column-reverse; gap: 6px; }
+    .stage-summary dd {
+      margin: 0; font-size: 34px; letter-spacing: -.06em; font-weight: 300; line-height: 1;
+      color: #eef3f9;
+    }
+    .stage-summary dt {
+      font-size: 8px; letter-spacing: .08em; color: #788e9f; text-transform: uppercase;
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-      gap: clamp(20px, 3vw, 48px);
-      align-items: end;
-      padding-bottom: clamp(24px, 3vw, 40px);
+    .embed-shell {
+      background: #0b0d11;
+      border: 1px solid #68829b44;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px #0000004d;
+    }
+    .embed-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      min-height: 40px; padding: 8px 15px;
+      background: #14202c;
+      border-bottom: 1px solid #68829b33;
+      font-size: 10px; letter-spacing: .08em; color: #92a8bb;
+      text-transform: uppercase;
+    }
+    .embed-bar-title { display: inline-flex; align-items: center; gap: 9px; }
+    .embed-bar-title i {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #8ec5ff; box-shadow: 0 0 8px #8ec5ff99;
+    }
+    .embed-bar-actions { display: flex; align-items: center; gap: 18px; }
+    .embed-bar-actions button, .embed-bar-actions a {
+      background: none; border: 0; padding: 0;
+      font-size: 10px; letter-spacing: .06em; color: #d5dfef;
+      transition: color .2s;
+    }
+    .embed-bar-actions button:hover, .embed-bar-actions a:hover { color: #9ab5ff; }
+    .embed-frame {
+      width: 100%; height: clamp(600px, 74vh, 820px);
+      background: #0d141d;
+    }
+    .embed-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .embed-shell:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+    .embed-shell:fullscreen .embed-frame { flex: 1; height: auto; }
+    .embed-foot {
+      display: flex; justify-content: space-between; align-items: start; gap: 24px;
+      padding-top: 15px; color: #7990a2; font-size: 12px; line-height: 1.8;
+    }
+    .embed-foot a {
+      color: #b7c4cf; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+    }
+    .embed-foot p { max-width: 480px; text-align: right; }
+
+    /* ---- Editorial Production Notes (Zero SaaS Cards, Pure Architectural Rules) ---- */
+    .notes-zone {
+      padding: clamp(56px, 7vw, 108px) var(--edge) clamp(48px, 6vw, 84px);
+      background: var(--paper);
+      color: var(--ink);
+      scroll-margin-top: var(--nav-height);
+    }
+    .notes-header {
+      display: grid; grid-template-columns: 1fr 1fr; align-items: end;
+      gap: 6vw; padding-bottom: clamp(28px, 3.6vw, 48px);
       border-bottom: 1px solid var(--ink);
     }
-    .eyebrow {
-      margin: 0 0 10px;
-      font: 600 10.5px/1.4 var(--mono);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
+    .notes-header .eyebrow {
+      font-size: 9px; letter-spacing: .12em; color: var(--mist); margin-bottom: 14px;
     }
-    h1 {
-      margin: 0;
-      font: 500 clamp(34px, 4.8vw, 66px)/1.05 var(--font);
-      letter-spacing: -.045em;
+    .notes-header h2 {
+      font: 400 clamp(44px, 5.2vw, 76px)/.95 var(--display);
+      letter-spacing: -.05em;
     }
-    h1 em {
-      font: italic 400 1em/1 var(--serif);
-      color: #466056;
-    }
-    .hero-copy p {
-      margin: 0 0 16px;
-      font-size: 14.5px;
-      color: #30423b;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-    .hero-stats dt {
-      font: 600 9.5px/1.3 var(--mono);
-      letter-spacing: .1em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .hero-stats dd {
-      margin: 4px 0 0;
-      font: 600 15px/1.2 var(--font);
+    .notes-header p {
+      font-size: 13.5px; line-height: 1.9; color: #425666; max-width: 46ch;
     }
 
-    /* Live 3D Stage */
-    .stage-section {
-      margin-top: clamp(24px, 3vw, 40px);
-    }
-    .stage-shell {
-      background: var(--dark);
-      border: 1px solid rgba(23, 35, 30, 0.22);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 26px 64px rgba(20, 34, 28, 0.18);
-    }
-    .stage-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 8px 14px;
-      background: linear-gradient(180deg, #171c26 0%, #10141c 100%);
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      color: #9aa7bc;
-      font: 600 11px/1.4 var(--mono);
-      letter-spacing: .07em;
-    }
-    .stage-bar-left { display: inline-flex; align-items: center; gap: 8px; }
-    .stage-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--rem);
-      box-shadow: 0 0 10px rgba(126, 196, 246, .75);
-    }
-    .stage-actions { display: flex; align-items: center; gap: 8px; }
-    .stage-btn {
-      font: 600 10.5px/1 var(--mono);
-      letter-spacing: .06em;
-      color: #dce6f7;
-      text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 5px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.12);
-      cursor: pointer;
-      transition: background .14s, border-color .14s;
-    }
-    .stage-btn:hover {
-      background: rgba(126, 196, 246, .16);
-      border-color: rgba(126, 196, 246, .5);
-      color: #fff;
-    }
-    .stage-frame-wrap {
-      position: relative;
-      width: 100%;
-      height: clamp(560px, 76vh, 840px);
-      background: #141922;
-    }
-    .stage-frame-wrap iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .stage-shell:fullscreen {
-      display: flex; flex-direction: column;
-      border-radius: 0; border: 0;
-    }
-    .stage-shell:fullscreen .stage-frame-wrap { flex: 1; height: auto; }
-    .stage-foot {
-      display: flex; justify-content: space-between; align-items: center; gap: 20px;
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .stage-foot a { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* Highlights */
-    .highlights {
-      margin-top: clamp(44px, 6vw, 84px);
-      padding-top: clamp(24px, 3vw, 40px);
-      border-top: 1px solid var(--ink);
-    }
-    .sec-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-      margin-bottom: 28px;
-    }
-    .sec-head h2 {
-      margin: 0;
-      font: italic 400 clamp(28px, 3.6vw, 48px)/1.05 var(--serif);
-      letter-spacing: -.03em;
-    }
-    .sec-head span {
-      font: 600 10.5px/1 var(--mono);
-      letter-spacing: .1em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .cards {
+    .notes-list { list-style: none; margin: 0; padding: 0; }
+    .note-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: clamp(16px, 3vw, 48px);
+      align-items: start;
+      padding: clamp(24px, 3vw, 38px) 0;
+      border-bottom: 1px solid var(--line);
     }
-    .card {
-      background: var(--sage-bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 24px 22px;
-      display: flex; flex-direction: column; gap: 10px;
+    .note-num {
+      font: italic 400 26px/1 var(--display);
+      color: #6d8294;
     }
-    .card .num {
-      font: 600 10.5px/1 var(--mono);
-      letter-spacing: .1em;
-      color: var(--muted);
+    .note-title small {
+      display: block; font-size: 9px; letter-spacing: .1em;
+      color: var(--mist); text-transform: uppercase; margin-bottom: 8px;
     }
-    .card h3 {
-      margin: 0;
-      font: 600 19px/1.25 var(--font);
+    .note-title h3 {
+      font: 500 clamp(20px, 2vw, 26px)/1.25 Arial, "PingFang SC", sans-serif;
       letter-spacing: -.02em;
     }
-    .card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: #2f4039;
+    .note-body p {
+      font-size: 13.5px; line-height: 1.9; color: #364959;
     }
-    .tags {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      margin-top: auto; padding-top: 10px;
-    }
-    .tags span {
-      font: 500 10.5px/1.2 var(--mono);
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: rgba(255,255,255,.55);
-      border: 1px solid rgba(23,35,30,.1);
-      color: #2f433b;
+    .note-meta {
+      margin-top: 12px;
+      font-size: 10px; letter-spacing: .08em; color: var(--mist);
+      text-transform: uppercase;
     }
 
-    footer {
-      margin-top: 64px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
+    /* ---- Footer (identical rhythm to DISEASE) ---- */
+    .film-footer {
+      padding: clamp(44px, 6vw, 80px) var(--edge) 32px;
+      background: var(--night);
+      color: #e9e7df;
+    }
+    .footer-replay {
+      display: flex; justify-content: space-between; align-items: end; gap: 32px;
+      padding-bottom: clamp(32px, 4.5vw, 56px);
+      border-bottom: 1px solid #ffffff20;
+    }
+    .footer-replay .eyebrow { font-size: 9px; letter-spacing: .12em; color: #8294a4; margin-bottom: 12px; }
+    .footer-credit { font-size: 13px; line-height: 1.8; color: #b7c4cf; }
+    .footer-cta {
+      display: inline-flex; align-items: baseline; gap: 16px;
+      font: 400 clamp(34px, 4.4vw, 62px)/1 var(--display);
+      letter-spacing: -.04em;
+      transition: color .25s;
+    }
+    .footer-cta i { font-style: normal; font-size: .7em; transition: transform .35s var(--ease); }
+    .footer-cta:hover { color: #a5bbdb; }
+    .footer-cta:hover i { transform: translate(4px, -4px); }
+    .footer-bottom {
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      font: 500 11px/1.5 var(--mono);
-      letter-spacing: .06em;
-      color: var(--muted);
+      padding-top: 22px;
+      font-size: 10px; letter-spacing: .09em; color: #8294a4;
     }
-    footer a { text-decoration: none; }
-    footer a:hover { color: var(--ink); }
+    .footer-bottom a:hover { color: #e9e7df; }
 
-    @media (max-width: 860px) {
-      .hero, .cards { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .stage-frame-wrap { height: 540px; }
-      .stage-foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+    @media (max-width: 900px) {
+      .hero-grid, .stage-intro, .notes-header { grid-template-columns: 1fr; gap: 28px; }
+      .note-row { grid-template-columns: 1fr; gap: 10px; }
+      .film-nav nav { display: none; }
+      .embed-frame { height: 540px; }
+      .embed-foot, .footer-replay, .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .embed-foot p { text-align: left; }
     }
   </style>
 </head>
 <body id="top">
-  <header class="top-nav">
+  <header class="film-nav">
     <a class="nav-mark" href="../index.html#cold-drinks">REM LAB<span>INDEPENDENT SOUND &amp; VISION</span></a>
-    <nav class="nav-links" aria-label="Workshop sections">
-      <a href="#live"><i>01</i>LIVE WORKSHOP</a>
-      <a href="#highlights"><i>02</i>HIGHLIGHTS</a>
-      <a href="https://github.com/Furinaaa-Cancan/voxel-cold-workshop" target="_blank" rel="noopener"><i>03</i>GITHUB ↗</a>
+    <nav aria-label="Project navigation">
+      <a href="#top" aria-current="true"><i>01</i>THE WORKSHOP</a>
+      <a href="#live-stage"><i>02</i>PLAY LIVE</a>
+      <a href="#notes"><i>03</i>NOTES</a>
     </nav>
-    <a class="nav-back" href="../index.html#works-interactive">← BACK TO WORKS</a>
+    <a class="nav-back" href="../index.html#works-interactive"><span aria-hidden="true">←</span> BACK TO WORKS</a>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">REM LAB / INTERACTIVE 3D WORK</p>
-        <h1>3D Cold Drinks <em>Workshop</em></h1>
+  <main>
+    <section class="hero-section" aria-labelledby="ws-title">
+      <div class="hero-topline">
+        <span>REM LAB / INTERACTIVE 3D WORK</span>
+        <span>456 FRUITS · 17:45 GOLDEN HOUR / 2026</span>
       </div>
-      <div class="hero-copy">
-        <p>在 17:45 的黄金黄昏街角，由体素版<strong>蕾姆（Rem）</strong>掌勺的互动冷饮工坊。从 75 个植物科属、456 款体素水果中自由挑选、冲洗、手动切果、搅拌装杯，并在结束时自动装订成一份可扫码复现的 4 页手工志。</p>
-        <dl class="hero-stats">
-          <div><dt>CHARACTER</dt><dd>Fine-Voxel Rem</dd></div>
-          <div><dt>BOTANICAL ATLAS</dt><dd>456 Fruits / 75 Families</dd></div>
-          <div><dt>ENGINE</dt><dd>Three.js · WebGL2 HDR</dd></div>
-        </dl>
+      <div class="hero-grid">
+        <figure class="cover-plate">
+          <img
+            src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/393a225ffac07341/assets/rem-lab/works/cold-drinks.png"
+            alt="Rem holds a voxel avocado and a green cold drink."
+            width="1448" height="1086" fetchpriority="high"
+          />
+          <figcaption>
+            <span>3D Cold Drinks Workshop — Official cover</span>
+            <a href="https://furinaaa-cancan.github.io/voxel-cold-workshop/" target="_blank" rel="noopener">Launch full screen ↗</a>
+          </figcaption>
+        </figure>
+        <div class="hero-info">
+          <p class="eyebrow">THE REM EDITION / 2026</p>
+          <h1 id="ws-title">3D Cold Drinks<br /><em>Workshop</em></h1>
+          <p class="hero-tagline">A golden-hour corner.<br />A character in voxels.</p>
+          <dl class="hero-credits">
+            <div><dt>BARISTA</dt><dd>Voxel Rem</dd></div>
+            <div><dt>ATLAS</dt><dd>456 Fruits</dd></div>
+            <div><dt>ENGINE</dt><dd>Three.js · HDR</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#live-stage">Enter live workshop <span aria-hidden="true">↓</span></a>
+            <a class="btn-link" href="https://github.com/Furinaaa-Cancan/voxel-cold-workshop" target="_blank" rel="noopener">View source &amp; atlas ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="stage-section" id="live" aria-label="Live interactive 3D Cold Drinks Workshop">
-      <div class="stage-shell" id="workshop-shell">
-        <div class="stage-bar">
-          <span class="stage-bar-left"><i class="stage-dot" aria-hidden="true"></i>REM BARISTA · COOL CORNER 3D</span>
-          <div class="stage-actions">
-            <button class="stage-btn" id="btn-expand" type="button">EXPAND ↗</button>
-            <a class="stage-btn" href="https://furinaaa-cancan.github.io/voxel-cold-workshop/" target="_blank" rel="noopener">OPEN FULLSCREEN ↗</a>
+    <section class="stage-zone" id="live-stage" aria-labelledby="stage-title">
+      <div class="section-kicker">
+        <span>02 / LIVE INTERACTIVE STAGE</span>
+        <span>THREE.JS / WEBGL2 / 456 GLB MODELS</span>
+      </div>
+      <div class="stage-intro">
+        <h2 id="stage-title">Step behind<br /><em>the bar.</em></h2>
+        <div class="stage-summary">
+          <p>在 17:45 的黄昏街角，由精细体素版蕾姆（Rem）掌勺的互动冷饮工坊。无倒计时、无失败状态：挑选 75 个植物科属的 456 款体素水果，完成冲洗、手动切果、搅拌装杯，或推门走上街角露台撸猫、看麻雀、把夕阳滑入蓝调时刻。</p>
+          <dl>
+            <div><dt>VOXEL FRUITS</dt><dd>456</dd></div>
+            <div><dt>FAMILIES</dt><dd>75</dd></div>
+            <div><dt>ZINE PAGES</dt><dd>04</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="embed-shell" id="workshop-shell">
+        <div class="embed-bar">
+          <span class="embed-bar-title"><i aria-hidden="true"></i>REM LAB / COOL CORNER 3D</span>
+          <div class="embed-bar-actions">
+            <button id="btn-expand" type="button">EXPAND ↗</button>
+            <a href="https://furinaaa-cancan.github.io/voxel-cold-workshop/" target="_blank" rel="noopener">OPEN ↗</a>
           </div>
         </div>
-        <div class="stage-frame-wrap">
+        <div class="embed-frame">
           <iframe
             src="https://furinaaa-cancan.github.io/voxel-cold-workshop/"
             title="3D Cold Drinks Workshop — Rem's Voxel Street-Corner Café"
@@ -317,45 +412,87 @@
           ></iframe>
         </div>
       </div>
-      <div class="stage-foot">
-        <span>支持 WASD / 点击地面漫游、切换视角、自由切果搅拌与黄昏时刻调节。</span>
+
+      <div class="embed-foot">
         <a href="https://github.com/Furinaaa-Cancan/voxel-cold-workshop/blob/main/fruit-atlas/CATALOG.md" target="_blank" rel="noopener">查看 456 款开源体素水果图鉴 ↗</a>
+        <p>支持 WASD 或点击地面漫游、切换第三/第一人称视角、砧板落刀切果与实时日落天色调节。</p>
       </div>
     </section>
 
-    <section class="highlights" id="highlights" aria-labelledby="hl-title">
-      <header class="sec-head">
-        <h2 id="hl-title">Inside the workshop.</h2>
-        <span>THREE.JS / TYPESCRIPT / OPEN ATLAS</span>
+    <section class="notes-zone" id="notes" aria-labelledby="notes-title">
+      <header class="notes-header">
+        <div>
+          <p class="eyebrow">03 / INSIDE THE WORKSHOP</p>
+          <h2 id="notes-title">Craft &amp; <em>systems.</em></h2>
+        </div>
+        <p>从精细体素角色与街角建筑，到开源植物学水果库与 3D 自动装订手工志——把「角色所处的空间」做成可以真正走进去动手体验的互动作品。</p>
       </header>
-      <div class="cards">
-        <article class="card">
-          <span class="num">01 / CHARACTER &amp; WORLD</span>
-          <h3>体素蕾姆与黄昏街角</h3>
-          <p>工坊主角已替换为精细体素版蕾姆（水蓝色不对称刘海、粉色发饰、黑白荷叶边女仆装与发箍）。可在玻璃吧台内调饮，也能推门走到户外撸猫、惊起麻雀、坐在喷泉长椅上品饮并调节日落天色。</p>
-          <div class="tags"><span>Voxel Rem</span><span>Golden Hour HDR</span><span>Living Street</span></div>
-        </article>
-        <article class="card">
-          <span class="num">02 / BOTANICAL ATLAS</span>
-          <h3>456 款体素水果库</h3>
-          <p>覆盖 75 个植物科属、456 个真实水果品种的体素 GLB 模型库（CC BY 4.0 开源）。支持冲洗、砧板手动落刀切割、实时体素物理混合与风味雷达计算，每一杯都有独立的色彩与口感曲线。</p>
-          <div class="tags"><span>456 GLB Models</span><span>Manual Knife Cut</span><span>Flavor Radar</span></div>
-        </article>
-        <article class="card">
-          <span class="num">03 / KEEPSAKE ZINE</span>
-          <h3>4 页手工志与扫码复现</h3>
-          <p>制作全程自动在 3D 场景内抓拍定格，最终装订成包含封面、植物标本与风味雷达、35mm 接触印相与二维码版权页的四页手工志，可导出高清长图并通过二维码在 3D 中还原同一配方。</p>
-          <div class="tags"><span>4-Page Zine</span><span>35mm Contact Sheet</span><span>QR Recipe Replay</span></div>
-        </article>
-      </div>
-    </section>
 
-    <footer>
-      <a href="../index.html#works-interactive">← BACK TO WORKS / REM LAB</a>
-      <span>COOL CORNER · 2026</span>
-      <a href="#top">BACK TO TOP ↑</a>
-    </footer>
+      <ol class="notes-list">
+        <li class="note-row">
+          <span class="note-num">01</span>
+          <div class="note-title">
+            <small>CHARACTER</small>
+            <h3>精细体素蕾姆</h3>
+          </div>
+          <div class="note-body">
+            <p>工坊主角以 3cm 精细体素重塑为蕾姆：水蓝色不对称侧分刘海、深蓝左眼与粉色发饰、黑白荷叶边女仆装与随步伐轻弹的发箍。与店内曲面铜框玻璃、水磨石地面和街角光影保持统一材质语言。</p>
+            <p class="note-meta">FINE-VOXEL RIG · ARTICULATED LIMBS · BOUNCY HEADDRESS</p>
+          </div>
+        </li>
+        <li class="note-row">
+          <span class="note-num">02</span>
+          <div class="note-title">
+            <small>BOTANICAL ATLAS</small>
+            <h3>456 款体素水果库</h3>
+          </div>
+          <div class="note-body">
+            <p>覆盖 75 个植物科属、456 个真实水果品种的体素 GLB 模型库（CC BY 4.0 开源）。支持冲洗、砧板手动落刀切割、实时体素物理混合与风味雷达计算，每一杯都有独立的色彩与口感曲线。</p>
+            <p class="note-meta">75 FAMILIES · 456 GLB MODELS · MANUAL KNIFE CUTTING</p>
+          </div>
+        </li>
+        <li class="note-row">
+          <span class="note-num">03</span>
+          <div class="note-title">
+            <small>LIVING WORLD</small>
+            <h3>17:45 黄昏街角与微互动</h3>
+          </div>
+          <div class="note-body">
+            <p>WebGL2 HDR 渲染管线配合连续日落时间滑块。除了在吧台内调饮，还可以推门走向街角：抚摸咖啡馆小猫、惊起麻雀、坐在喷泉旁的长椅上品饮，听门铃与树叶沙沙作响。</p>
+            <p class="note-meta">WEBGL2 HDR · CONTINUOUS TIME OF DAY · LIVING STREET</p>
+          </div>
+        </li>
+        <li class="note-row">
+          <span class="note-num">04</span>
+          <div class="note-title">
+            <small>KEEPSAKE ZINE</small>
+            <h3>4 页手工志与扫码复现</h3>
+          </div>
+          <div class="note-body">
+            <p>制作全程自动在 3D 场景内抓拍定格，最终装订成包含封面、植物标本与风味雷达、35mm 接触印相与二维码版权页的四页手工志，可导出高清长图并通过二维码在 3D 中还原同一配方。</p>
+            <p class="note-meta">4-PAGE ZINE · 35MM CONTACT SHEET · QR RECIPE REPLAY</p>
+          </div>
+        </li>
+      </ol>
+    </section>
   </main>
+
+  <footer class="film-footer">
+    <div class="footer-replay">
+      <div>
+        <p class="eyebrow">END OF NOTES / ENTER THE CORNER</p>
+        <p class="footer-credit">COOL Corner — Voxel Cold Workshop.<br />Character / Rem · Created by CanCan.</p>
+      </div>
+      <a class="footer-cta" href="https://furinaaa-cancan.github.io/voxel-cold-workshop/" target="_blank" rel="noopener">
+        <span>Play it <em>full screen.</em></span><i aria-hidden="true">↗</i>
+      </a>
+    </div>
+    <div class="footer-bottom">
+      <a href="../index.html#works-interactive">← BACK TO WORKS / REM LAB</a>
+      <span>COOL CORNER / 2026</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
 
   <script>
     const shell = document.getElementById('workshop-shell');
@@ -371,6 +508,22 @@
     document.addEventListener('fullscreenchange', () => {
       btn.textContent = document.fullscreenElement === shell ? 'COLLAPSE ↙' : 'EXPAND ↗';
     });
+
+    // Dark-zone navbar switch matching DISEASE page behavior
+    const darkZone = document.getElementById('live-stage');
+    const footerZone = document.querySelector('.film-footer');
+    const navLinks = [...document.querySelectorAll('.film-nav nav a')];
+    const syncZone = () => {
+      const y = 76;
+      const inStage = darkZone.getBoundingClientRect().top <= y && darkZone.getBoundingClientRect().bottom > y;
+      const inFoot = footerZone.getBoundingClientRect().top <= y;
+      document.documentElement.dataset.zone = (inStage || inFoot) ? 'dark' : 'light';
+      const notesTop = document.getElementById('notes').getBoundingClientRect().top;
+      const cur = notesTop <= 140 ? '#notes' : inStage ? '#live-stage' : '#top';
+      navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === cur ? 'true' : 'false'));
+    };
+    addEventListener('scroll', syncZone, { passive: true });
+    syncZone();
   </script>
 </body>
 </html>
