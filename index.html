@@ -11,6 +11,10 @@
   <link rel="preload" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/393a225ffac07341/assets/fonts/noto-sans-sc-400.woff2?v=26" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/393a225ffac07341/assets/home.css?v=directions" />
   <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/13910ff02c6a2cd7/assets/rem-cover.css?v=maquette-arcs" />
+  <style>
+    /* Keep the game link above the REM Lab card's stretched link. */
+    .work-play { position: relative; z-index: 1; display: block; }
+  </style>
   <script>
     // The opening counter plays once per browsing session — the first time the site is opened in a tab — unless motion
     // is reduced (append ?intro to see it again); intro.js takes it from here (or the page shows after 3 s regardless).
@@ -53,6 +57,7 @@
       <p class="header-label">selected work</p>
       <a href="projects/legal-ai/index.html">Legal AI Agent</a>
       <a href="projects/rem-lab/index.html">REM Lab</a>
+      <a href="https://furinaaa-cancan.github.io/voxel-cold-workshop/">COOL Corner ↗</a>
       <a href="https://github.com/Furinaaa-Cancan">More on GitHub</a>
     </div>
     <nav class="header-cell header-contact" aria-label="联系与社交链接">
@@ -135,6 +140,10 @@
           <li><b><a href="projects/rem-lab/index.html#modeling">3D 建模</a></b>角色分件建模、骨骼绑定与动作验证</li>
         </ul>
         <dl class="work-facts">
+          <div>
+            <dt>play</dt>
+            <dd><a class="work-play" href="https://furinaaa-cancan.github.io/voxel-cold-workshop/?make=1">COOL Corner · 亲手做一杯 ↗<span>在体素冷饮工坊调一杯特饮，把制作过程装订成四页手作册。</span></a></dd>
+          </div>
           <div><dt>team</dt><dd>Glass Bead Academy · 独立课题组</dd></div>
           <div><dt>role</dt><dd>Cancan 任 REM Lab 独立课题组组长（PI）<span>独立开展研究选题、实验设计与工程实现</span></dd></div>
           <div><dt>open call</dt><dd>招募实习生、研究生及研究协作者<span>研究方向由兴趣驱动，欢迎将个人简历及感兴趣的研究方向发送至 cancansauce@163.com。</span></dd></div>
