@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>蕾姆 · 交互模型 | REM Lab</title>
-  <link rel="icon" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/favicon.svg" type="image/svg+xml">
   <script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
-  <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/spatial.css?v=character-exhibit">
+  <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/spatial.css?v=character-exhibit">
   <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
   <template id="draco-wasm">
     <link rel="preload" as="fetch" crossorigin href="./lib/draco/draco_wasm_wrapper.js">
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com" crossorigin />
 </head>
 <body>
-  <main data-detail="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-studio-surfaces/textures.json">
+  <main data-detail="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-studio-surfaces/textures.json">
     <a class="back" href="../index.html">← 返回角色展厅</a>
     <div class="titleplate">
       <p class="medium" lang="en">Character study</p>
@@ -30,10 +30,10 @@
       <p class="work-title"><span id="shot-name">蕾姆</span><span aria-hidden="true"></span><span id="shot-note">全身比例与服装轮廓</span></p>
     </div>
     <div id="viewport" tabindex="0" aria-label="蕾姆实时三维模型，可旋转和缩放" aria-describedby="gesture">
-      <img id="poster" fetchpriority="high" srcset="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-studio-front-500.webp 500w, https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-studio-front.webp 1000w" sizes="62.5vh" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-studio-front.webp" width="1000" height="1600" alt="蕾姆面朝正前、双脚站稳的全身预览">
+      <img id="poster" fetchpriority="high" srcset="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-studio-front-500.webp 500w, https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-studio-front.webp 1000w" sizes="62.5vh" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-studio-front.webp" width="1000" height="1600" alt="蕾姆面朝正前、双脚站稳的全身预览">
     </div>
     <!-- Discover the responsive poster before opening connections for the model and its loaders. -->
-    <link id="model-file" rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-studio.glb?v=draco">
+    <link id="model-file" rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-studio.glb?v=draco">
     <link rel="modulepreload" href="./lib/three.module.min.js">
     <link rel="modulepreload" href="./viewer.js?v=visible-surfaces">
     <link rel="modulepreload" href="./lib/loaders/GLTFLoader.js">
@@ -42,9 +42,9 @@
     <link rel="modulepreload" href="./lib/controls/OrbitControls.js">
     <div id="lenses" role="group" aria-label="选择镜头" hidden>
       <span class="lens-heading">镜头</span>
-      <button data-focus="full" aria-pressed="true"><span class="thumb full"><img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-lens-thumb.webp" alt=""></span>全身</button>
-      <button data-focus="face" aria-pressed="false"><span class="thumb face"><img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-lens-thumb.webp" alt=""></span>面部</button>
-      <button data-focus="upper" aria-pressed="false"><span class="thumb upper"><img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-lens-thumb.webp" alt=""></span>服装</button>
+      <button data-focus="full" aria-pressed="true"><span class="thumb full"><img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-lens-thumb.webp" alt=""></span>全身</button>
+      <button data-focus="face" aria-pressed="false"><span class="thumb face"><img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-lens-thumb.webp" alt=""></span>面部</button>
+      <button data-focus="upper" aria-pressed="false"><span class="thumb upper"><img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-lens-thumb.webp" alt=""></span>服装</button>
     </div>
     <div id="toolbar" hidden>
       <div class="group zoom" role="group" aria-label="缩放">

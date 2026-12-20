@@ -22,7 +22,7 @@ SITE_ORIGIN = 'https://furinaaa-cancan.github.io'
 PAGES = ('index.html', *sorted(p.relative_to(ROOT).as_posix()
                                for p in (ROOT / 'projects').rglob('index.html')))
 ASSET_ATTRS = ('src', 'href', 'poster', 'srcset', 'data-image', 'data-video',
-               'data-preview', 'data-session', 'data-model', 'data-detail')
+               'data-preview', 'data-session', 'data-detail')
 ATTR_NAMES = '|'.join((*ASSET_ATTRS, 'content'))
 ATTR = re.compile(rf"""(?<![\w-])({ATTR_NAMES})\s*=\s*(["'])(.*?)\2""", re.S)
 CSS_URL = re.compile(r'url\(\s*[\"\']?([^\)\"\']+)')

@@ -119,21 +119,79 @@
 }
 .release-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 13px; }
 .release-links a { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
-.related-work { scroll-margin-top: 24px; }
-.related-work a.work-cover { cursor: pointer; }
-.related-work .release-links { margin-top: 0; column-gap: 16px; }
-.related-work .release-links a { font-size: 12px; }
+#modeling .work-title { text-wrap: balance; }
+#modeling .work-title span { display: inline-block; }
+
+/* The capture lesson and its interactive companion share one row. */
+.works .studio-pair {
+  grid-column: 2;
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+  scroll-margin-top: 95px;
+}
+.studio-feature {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 53% minmax(0, 1fr);
+  align-self: stretch;
+  min-width: 0;
+  background: linear-gradient(108deg, #dbe4e9, #ede8e6 52%, #efebe2);
+}
+.studio-art { position: relative; overflow: hidden; }
+.studio-art img {
+  position: absolute;
+  bottom: 0;
+  width: 57%;
+  height: 96%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.studio-art img:first-child { left: -2%; }
+.studio-art img:last-child { right: -2%; }
+.studio-copy { align-self: center; min-width: 0; padding: clamp(16px, 2.1vw, 40px) 9% clamp(12px, 2vw, 38px) 7%; }
+.studio-copy h4 {
+  margin: 15px 0 12px;
+  font-size: clamp(23px, 2.45vw, 48px);
+  line-height: 1.07;
+  letter-spacing: -.055em;
+  font-weight: 500;
+}
+.studio-copy p:not(.work-format) { max-width: 22em; color: #444943; font-size: clamp(12px, .95vw, 16px); line-height: 1.8; }
+.studio-copy .release-links { gap: 0 18px; margin-top: 12px; }
+.studio-copy .release-links a { min-height: 40px; }
+@media (max-width: 1100px) {
+  .works .studio-pair { grid-column: 1; margin-top: 26px; padding-top: 26px; }
+}
+@media (max-width: 850px) {
+  .studio-copy .release-links { gap: 0 12px; margin-top: 6px; }
+  .studio-copy .release-links a { font-size: 12px; }
+}
 @media (max-width: 700px) {
-  .related-work {
+  #meshy-christmas, #episode-09 {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
     align-items: center;
+    gap: 14px;
   }
-  .works .related-work .work-meta { padding-top: 0; }
-  .related-work .release-links { column-gap: 12px; }
-  .related-work .release-links a { font-size: 11px; }
+  .works :is(#meshy-christmas, #episode-09) .work-meta { padding-top: 0; }
+  .works .studio-pair { margin-top: 24px; padding-top: 24px; }
+  .studio-feature { grid-template-columns: 49% minmax(0, 1fr); }
+  .studio-copy { padding: 20px 12px 12px 10px; }
+  .studio-copy h4 { margin-block: 10px; font-size: clamp(19px, 4.9vw, 29px); }
+  .studio-copy .work-format { font-size: 8px; }
+  .studio-copy .release-links a { font-size: 11px; }
+}
+@media (max-width: 500px) {
+  .studio-feature { grid-template-columns: minmax(0, 1fr); }
+  .studio-art { aspect-ratio: 1.85; }
+  .studio-copy { padding: 18px 20px 10px; background: #edeae2; }
+  .studio-copy h4 { font-size: clamp(20px, 5.8vw, 28px); }
+  .studio-copy h4 br { display: none; }
+  .studio-copy p:not(.work-format) { max-width: none; }
+  .studio-copy .release-links { gap: 0 22px; }
+  .studio-copy .release-links a { min-height: 44px; font-size: 13px; }
 }
 .workshop-feature { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: stretch; background: #e4ecdd; }
 .workshop-copy { align-self: center; padding: clamp(24px, 4.2vw, 64px); }
@@ -190,5 +248,5 @@
 
 .study-plate .scene { width: 100%; }
 @media screen {
-  .limit-previews :is(.work-cover, .scene):not(.nearby) > img[loading="lazy"] { display: none; }
+  .limit-previews :is(.work-cover, .scene, .studio-art):not(.nearby) > img[loading="lazy"] { display: none; }
 }

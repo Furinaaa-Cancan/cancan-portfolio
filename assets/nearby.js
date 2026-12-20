@@ -16,7 +16,7 @@
   function observe() {
     window.removeEventListener('scroll', observe);
     window.removeEventListener('load', observe);
-    const frames = document.querySelectorAll('.work-asset, .work-cover, .scene, section.stage, .studio, .mdl');
+    const frames = document.querySelectorAll('.work-asset, .work-cover, .studio-art, .scene, section.stage, .studio, .mdl');
     for (const frame of frames) observer.observe(frame);
   }
   // A deep link can start at the top for one frame. Let the anchor scroll

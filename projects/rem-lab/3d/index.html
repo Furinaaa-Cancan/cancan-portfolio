@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>蕾姆 · 角色展厅 | REM Lab</title>
   <meta name="description" content="旋转查看蕾姆的三维模型，对照 Blender 原光影转台、动作片段，并了解建模与渲染的技术栈。">
-  <link rel="icon" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/favicon.svg" type="image/svg+xml">
   <script>
     // Start only the requested exhibit as soon as its markup is parsed, before deferred scripts.
     document.addEventListener('readystatechange', () => {
@@ -17,12 +17,12 @@
       }
     }, { once: true });
   </script>
-  <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/lab.css?v=direct-navigation">
-  <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/gallery.css?v=series-08">
-  <script defer src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/gallery.js?v=exhibit-start"></script>
+  <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/lab.css?v=direct-navigation">
+  <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/gallery.css?v=series-08">
+  <script defer src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/gallery.js?v=exhibit-start"></script>
   <template id="still-preview">
-    <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/image-viewer.css?v=instant-preview">
-    <script src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/image-viewer.js?v=instant-preview" onload="document.querySelector('.native-still').disabled = false"></script>
+    <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/image-viewer.css?v=instant-preview">
+    <script src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/image-viewer.js?v=instant-preview" onload="document.querySelector('.native-still').disabled = false"></script>
   </template>
   <link rel="preconnect" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com" crossorigin />
 </head>
@@ -45,15 +45,15 @@
         </div>
         <div class="exhibit-modes" role="group" aria-label="展览内容">
           <button type="button" data-show="rem-3d" aria-controls="rem-3d" aria-pressed="true">
-            <img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/studies/face.webp" width="68" height="50" alt="">
+            <img src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/studies/face.webp" width="68" height="50" alt="">
             <span>互动模型<small>旋转与缩放</small></span>
           </button>
           <button type="button" data-show="final-look" aria-controls="final-look" aria-pressed="false">
-            <img loading="lazy" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/studies/profile.webp" width="68" height="50" alt="">
+            <img loading="lazy" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/studies/profile.webp" width="68" height="50" alt="">
             <span>原光影转台<small>Blender 定稿 · 360°</small></span>
           </button>
           <button type="button" data-show="performance" aria-controls="performance" aria-pressed="false">
-            <img loading="lazy" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/studies/motion.webp" width="68" height="50" alt="">
+            <img loading="lazy" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/studies/motion.webp" width="68" height="50" alt="">
             <span>动作片段<small>第 223–408 帧</small></span>
           </button>
         </div>
@@ -62,9 +62,9 @@
         <a class="expand" href="viewer/index.html?rev=studio">独立查看 ↗</a>
         <div class="stage">
           <iframe id="rem-3d" title="蕾姆三维展台，可旋转和缩放" data-src="viewer/index.html?layout=exhibit&amp;rev=studio"></iframe>
-          <div id="final-look" class="native-render" data-session="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-native/frames.json" hidden>
+          <div id="final-look" class="native-render" data-session="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-native/frames.json" hidden>
             <div class="native-viewport" tabindex="0" role="group" aria-label="Blender 原光影转台" aria-describedby="native-hint">
-              <img loading="lazy" draggable="false" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-native/00.webp" width="1600" height="2240" alt="Blender 定稿渲染的正姿蕾姆">
+              <img loading="lazy" draggable="false" src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-native/00.webp" width="1600" height="2240" alt="Blender 定稿渲染的正姿蕾姆">
             </div>
             <div class="native-controls" aria-label="原渲染镜头">
               <button type="button" data-native-focus="full" aria-pressed="true">全身</button>
@@ -74,11 +74,11 @@
               <button type="button" data-native-zoom="1.25" aria-label="放大原渲染">＋</button>
             </div>
             <p class="native-caption" id="native-hint">横向拖动旋转 · 滚轮或双指缩放 <output aria-label="转台角度">0°</output></p>
-            <button class="native-still" type="button" disabled data-image="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-native/00.webp" aria-label="放大查看当前转台原帧">查看原帧 ↗</button>
+            <button class="native-still" type="button" disabled data-image="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-native/00.webp" aria-label="放大查看当前转台原帧">查看原帧 ↗</button>
           </div>
           <div id="performance" class="screening" hidden>
-            <video loading="lazy" playsinline controls preload="none" poster="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/studies/motion.webp" aria-label="蕾姆的角色动作片段">
-              <source src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/rem-performance.mp4" type="video/mp4">
+            <video loading="lazy" playsinline controls preload="none" poster="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/studies/motion.webp" aria-label="蕾姆的角色动作片段">
+              <source src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/rem-performance.mp4" type="video/mp4">
             </video>
             <p>动作节选 <span>第 223–408 帧</span></p>
           </div>
@@ -101,6 +101,6 @@
     <img class="image-viewer-image" alt="">
     <p class="image-viewer-status" role="status"></p>
   </dialog>
-  <script defer src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/rem-lab/modeling/native-view.js?v=exhibit"></script>
+  <script defer src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/rem-lab/modeling/native-view.js?v=exhibit"></script>
 </body>
 </html>
