@@ -112,10 +112,17 @@
     let hovered = false;
     const sync = () => {
       const visible = !document.hidden && (hovered || item.matches(':focus-visible'));
-      item.classList.toggle('is-preview', visible);
-      if (visible) video.play().catch(() => {});
-      else video.pause();
+      if (visible) {
+        video.play().catch(() => {});
+      } else {
+        item.classList.remove('is-preview');
+        video.pause();
+      }
     };
+    video.addEventListener('playing', () => {
+      if (!document.hidden && (hovered || item.matches(':focus-visible'))) item.classList.add('is-preview');
+    });
+    video.addEventListener('error', () => item.classList.remove('is-preview'));
     item.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
       hovered = true; sync();

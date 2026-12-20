@@ -1,7 +1,6 @@
 // 启动：读工程、恢复界面、接走带栏；逐帧刷新播放头、走带屏、电平表。
 import { S, on, emit, $, el, fmt, persist, restore, loadNotes, setView, fitAll, verById, sectionAt, toast, rafThrottle } from './store.js';
 import { audio } from './audio.js';
-import { BASE } from './project.js';
 import './host.js';
 import { buildLanes, overviewMouse, rulerMouse, hoverTrack, wheel, layoutOverlay, updateOverlay, drawOverview, drawArranger } from './view.js';
 import { initSide, renderVersions } from './side.js';
@@ -103,7 +102,7 @@ function drawMeter(ts) {
 }
 
 // ---------- 逐帧 ----------
-const lcd = { t: '', s: '', sec: undefined, ov: 0 };
+const lcd = { t: '', s: '', sec: undefined, ov: 0, loadingSince: null };
 function frame(ts) {
   try {
     audio.tick();
@@ -111,7 +110,10 @@ function frame(ts) {
     updateOverlay(); drawDrawerPlayhead();
     const tt = fmt(t); if (tt !== lcd.t) { lcd.t = tt; $('#lcd-t').textContent = tt; }
     const sec = sectionAt(t);
-    const ss = (sec?.name || '—') + (S.loop.on ? ' · 循环' : '') + (S.audition ? ' · 试听候选' : '');
+    if (audio.starting) lcd.loadingSince ??= ts;
+    else lcd.loadingSince = null;
+    const ss = audio.starting ? `载入音频 · ${Math.floor((ts - lcd.loadingSince) / 1000)} s`
+      : (sec?.name || '—') + (S.loop.on ? ' · 循环' : '') + (S.audition ? ' · 试听候选' : '');
     if (ss !== lcd.s) { lcd.s = ss; $('#lcd-s').textContent = ss; }
     if (sec !== lcd.sec) { lcd.sec = sec; drawArranger(); emit('section'); }
     drawMeter(ts);
@@ -123,9 +125,11 @@ function frame(ts) {
 // ---------- 事件 ----------
 on((w) => {
   if (w === 'play' || w === 'audition') {
-    $('#ic-play').innerHTML = S.play.playing ? ICON_PAUSE : ICON_PLAY;
-    $('#bt-play').title = S.play.playing ? '暂停（空格）' : '播放（空格）';
-    $('#st-play').textContent = S.audition ? '试听候选中' : S.play.playing ? '播放中' : '已停止';
+    const canPause = S.play.playing || audio.starting;
+    $('#ic-play').innerHTML = canPause ? ICON_PAUSE : ICON_PLAY;
+    $('#lcd-s').style.display = audio.starting ? 'block' : ''; // 窄屏也能看到载入状态
+    $('#bt-play').title = canPause ? '暂停（空格）' : '播放（空格）';
+    $('#st-play').textContent = audio.starting ? '正在载入音频' : S.audition ? '试听候选中' : S.play.playing ? '播放中' : '已停止';
   } else if (w === 'decode') {
     const d = $('#st-dec'); d.textContent = audio.busy > 0 ? `解码中 ${audio.busy}` : ''; d.classList.toggle('busy', audio.busy > 0);
   } else if (w.startsWith?.('saved:')) {
@@ -144,7 +148,7 @@ on((w) => {
 });
 
 async function boot() {
-  const r = await fetch(BASE + 'project.json', { cache: 'no-store' });
+  const r = await fetch(document.querySelector('#project-manifest').href);
   if (!r.ok) throw new Error(`读不到 project.json（HTTP ${r.status}）`);
   const pj = (S.pj = await r.json());
   pj.sections ||= []; pj.issues ||= []; pj.comps ||= []; pj.tracks ||= []; pj.versions ||= [];
@@ -179,7 +183,6 @@ async function boot() {
   sizeMeter();
   const ro = new ResizeObserver(rafThrottle(() => { layoutOverlay(); setView(); renderDrawer(); sizeMeter(); }));
   ro.observe($('#center')); ro.observe($('#lanes'));
-  window.addEventListener('pointerdown', () => audio.preloadVersions(), { once: true });   // 第一次点击后才建音频环境，避免浏览器自动播放警告
   window.addEventListener('pagehide', persist);
   requestAnimationFrame(frame);
   $('#loading').style.display = 'none';

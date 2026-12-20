@@ -7,7 +7,7 @@
 
 :root{--paper:#fffefa;--ink:#202020;--muted:#818181;--edge:24px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Noto,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 a{color:inherit;text-decoration:none}
 a:hover{color:#666}
@@ -212,3 +212,6 @@ html.intro:not(.intro-reveal){overflow:hidden}
 .work-lab .work-points a { position: relative; }
 .work-lab .work-points a:is(:hover,:focus-visible) { text-decoration: underline; }
 .work-lab-name{margin:0;color:var(--muted);font-size:clamp(11px,1vw,14px);font-weight:500;line-height:1.5}
+@media screen {
+  .limit-previews .work-asset:not(.nearby) img[loading="lazy"] { display: none; }
+}

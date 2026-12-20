@@ -47,6 +47,7 @@
   .collection-heading h3 br{display:none}
   .collection-description{grid-column:1;margin-top:7px;font-size:10px}
   .collection-description br{display:none}
+  #modeling .collection-description br{display:initial}
   .collection-count{grid-column:2;grid-row:2/4;margin:0;font-size:28px}
   .collection-count small{font-size:7px}
   .works .work-title{font-size:19px}
@@ -118,6 +119,22 @@
 }
 .release-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 13px; }
 .release-links a { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.related-work { scroll-margin-top: 24px; }
+.related-work a.work-cover { cursor: pointer; }
+.related-work .release-links { margin-top: 0; column-gap: 16px; }
+.related-work .release-links a { font-size: 12px; }
+@media (max-width: 700px) {
+  .related-work {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: center;
+  }
+  .works .related-work .work-meta { padding-top: 0; }
+  .related-work .release-links { column-gap: 12px; }
+  .related-work .release-links a { font-size: 11px; }
+}
 .workshop-feature { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: stretch; background: #e4ecdd; }
 .workshop-copy { align-self: center; padding: clamp(24px, 4.2vw, 64px); }
 .workshop-copy h4 { max-width: 11ch; margin: 14px 0 12px; font-size: clamp(32px, 4.2vw, 62px); }
@@ -156,4 +173,22 @@
   .workshop-copy h4 { max-width: 16ch; margin-block: 12px; }
   .workshop-feature .work-cover { grid-row: 1; }
   .release-links a { min-height: 44px; }
+}
+
+.collection-heading .model-sheet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  font-size: 12px;
+}
+.model-lesson { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .overview-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview-links a { justify-content: space-between; }
+}
+
+.study-plate .scene { width: 100%; }
+@media screen {
+  .limit-previews :is(.work-cover, .scene):not(.nearby) > img[loading="lazy"] { display: none; }
 }

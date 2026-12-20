@@ -11,9 +11,7 @@ from pathlib import Path
 import shutil
 
 
-def prepare(project, output):
-    if output.exists():
-        raise ValueError('Use a new output directory.')
+def describe_project(project):
     project = project.resolve()
     data = json.loads((project / 'project.json').read_text())
     files = {'project.json'}
@@ -39,11 +37,26 @@ def prepare(project, output):
         assets[name] = {'sha256': hashlib.sha256(content).hexdigest(),
                         'md5': hashlib.md5(content).hexdigest(), 'bytes': len(content)}
     revision = hashlib.sha256(json.dumps(assets, sort_keys=True).encode()).hexdigest()[:16]
+    return data, assets, revision
+
+
+def verify_site_manifest(daw_dir, assets, revision):
+    path = daw_dir / f'project.{revision}.json'
+    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != assets['project.json']['sha256']:
+        raise ValueError(f'Missing or mismatched site manifest: {path}')
+
+
+def prepare(project, output):
+    if output.exists():
+        raise ValueError('Use a new output directory.')
+    data, assets, revision = describe_project(project)
     prefix = f'portfolio/{revision}/assets/rem-lab/daw/project'
     for name in assets:
         target = output / 'upload' / prefix / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(project / name, target)
+    shutil.copyfile(output / 'upload' / prefix / 'project.json', output / f'project.{revision}.json')
+    verify_site_manifest(output, assets, revision)
     manifest = {'prefix': prefix, 'assets': assets,
                 'counts': {k: len(data[k]) for k in ('tracks', 'versions', 'issues', 'comps')}}
     (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')

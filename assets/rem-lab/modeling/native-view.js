@@ -65,6 +65,7 @@
         }
         if (target !== next) continue;
         figure.src = image.src;
+        panel.querySelector('.native-still').dataset.image = image.src;
         shown = next;
         layout();
       }
@@ -128,13 +129,14 @@
     event.preventDefault();
     scaleBy(Math.exp(-Math.sign(event.deltaY) * Math.min(Math.abs(event.deltaY) * (event.deltaMode ? .08 : .0025), .45)));
   }, {passive: false});
-  viewport.addEventListener('keydown', event => {
+  viewport.addEventListener('keydown', async event => {
+    if (!['ArrowLeft', 'ArrowRight', '+', '=', '-'].includes(event.key)) return;
+    event.preventDefault();
+    if (!manifest) await activate();
+    if (!manifest || panel.hidden) return;
     if (event.key === 'ArrowLeft') turn(target - 1);
     else if (event.key === 'ArrowRight') turn(target + 1);
-    else if (['+', '='].includes(event.key)) scaleBy(1.25);
-    else if (event.key === '-') scaleBy(.8);
-    else return;
-    event.preventDefault();
+    else scaleBy(event.key === '-' ? .8 : 1.25);
   });
   new ResizeObserver(layout).observe(viewport);
   tab.addEventListener('click', activate);

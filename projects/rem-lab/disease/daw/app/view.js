@@ -24,10 +24,20 @@ export function peaksNow(file) {
   if (file && !peaks.has(file)) getPeaks(file);
   return null;
 }
+// 频谱图体积较大，先给全曲波形和用户刚请求播放的音频让出带宽。
+let waveformReady = false, specWaiting = false;
+function resumeSpectra() {
+  if (!specWaiting || !waveformReady || audio.starting) return;
+  specWaiting = false;
+  redrawLanes(); emit('specload');
+}
 export function getImg(file) {
   if (!file) return null;
   if (imgs.has(file)) return imgs.get(file);
-  const im = new Image(); im.src = BASE + file; im.onload = () => { redrawLanes(); emit('specload'); };
+  if (!waveformReady || audio.starting) { specWaiting = true; return null; }
+  const im = new Image();
+  im.onload = im.onerror = () => { redrawLanes(); emit('specload'); };
+  im.src = BASE + file;
   imgs.set(file, im);
   return im;
 }
@@ -78,6 +88,7 @@ let rows = [];                   // [{id, kind:'ver'|'trk', cv, rowEl}]
 function st(id) { return (S.trk[id] ||= {}); }
 
 export function buildLanes() {
+  laneObserver.disconnect();
   const L = lanesEl(); L.innerHTML = ''; rows = [];
   L.append(trackRow({ id: '__ver', kind: 'ver' }));
   const groups = [];
@@ -92,7 +103,7 @@ export function buildLanes() {
     if (gs.closed) continue;
     for (const t of shown) L.append(trackRow({ id: t.id, kind: 'trk', t }));
   }
-  redrawLanes();
+  for (const r of rows) laneObserver.observe(r.row);
   emit('lanes');
 }
 
@@ -144,8 +155,17 @@ export function selectTrack(id) {
 }
 function refreshHeaders() { buildLanes(); }
 
+// Load waveforms for visible rows and a small buffer when scrolling the track list.
+const laneObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const r = rows.find(r => r.row === entry.target);
+    if (!r) continue;
+    r.visible = entry.isIntersecting;
+    if (r.visible) drawLane(r);
+  }
+}, { root: lanesEl(), rootMargin: '120px 0px' });
 export const redrawLanes = rafThrottle(() => {
-  for (const r of rows) drawLane(r);
+  for (const r of rows) if (r.visible) drawLane(r);
 });
 async function drawLane(r) {
   const gen = (r.gen = (r.gen || 0) + 1);
@@ -416,6 +436,8 @@ export function hoverTrack() {
 }
 
 on((what) => {
+  if (what === 'ready') getPeaks(verById(S[S.active])?.peaks).then(() => { waveformReady = true; resumeSpectra(); });
+  if (what === 'play') resumeSpectra();
   if (what === 'view' || what === 'lanes') { redrawLanes(); drawOverview(); drawRuler(); drawArranger(); drawIssueLane(); persist(); }
   if (what === 'loop') { drawRuler(); updateOverlay(); $('#st-loop').textContent = S.loop.b > S.loop.a ? `循环 ${fmtS(S.loop.a)}–${fmtS(S.loop.b)}${S.loop.on ? '' : '（关）'}` : ''; }
   if (what === 'ab' || what === 'versions' || what === 'diff') { buildLanes(); drawOverview(); }

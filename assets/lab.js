@@ -1,4 +1,35 @@
 (() => {
+  const project = document.querySelector('#sandrone-live2d[data-model]');
+  const connection = navigator.connection;
+  if (project && !connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType)) {
+    // On a constrained connection, wait for intent on an actual player link.
+    // The GitHub link and a scroll past the card should not start a download.
+    const links = project.querySelectorAll('a[href^="sandrone/"]');
+    const intent = new AbortController();
+    let timer;
+    const observer = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
+      if (entry.intersectionRatio >= 0.5) timer = setTimeout(warmScene, 650);
+    }, { threshold: 0.5 });
+    function warmScene() {
+      if (document.hidden) return;
+      clearTimeout(timer);
+      observer.disconnect();
+      intent.abort();
+      const download = new AbortController();
+      const timeout = setTimeout(() => download.abort(), 15000);
+      fetch(project.dataset.model, { cache: 'force-cache', priority: 'low', signal: download.signal })
+        .then(response => response.ok && response.blob())
+        .catch(() => {}) // Direct visits request the model independently.
+        .finally(() => clearTimeout(timeout));
+    }
+    if (connection?.effectiveType !== '3g') observer.observe(project);
+    for (const link of links) {
+      link.addEventListener('pointerenter', warmScene, { signal: intent.signal });
+      link.addEventListener('focus', warmScene, { signal: intent.signal });
+    }
+  }
+
   const menu = document.querySelector('#contents');
   const toggle = document.querySelector('.menu-toggle');
   const close = document.querySelector('.menu-close');

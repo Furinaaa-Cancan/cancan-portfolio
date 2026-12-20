@@ -7,6 +7,7 @@ No credentials are read or stored by this script.
 """
 import argparse
 import hashlib
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -18,10 +19,12 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com'
 SITE_ORIGIN = 'https://furinaaa-cancan.github.io'
-PAGES = ('index.html', 'projects/legal-ai/index.html', 'projects/rem-lab/index.html',
-         'projects/rem-lab/3d/index.html', 'projects/rem-lab/3d/viewer/index.html',
-         'projects/rem-lab/disease/index.html', 'projects/rem-lab/disease/daw/index.html')
-ATTR = re.compile(r'\b(src|href|poster|srcset|data-image|data-video|data-preview|data-session|data-model|data-detail)=([' + '\"\'' + r'])(.*?)\2', re.S)
+PAGES = ('index.html', *sorted(p.relative_to(ROOT).as_posix()
+                               for p in (ROOT / 'projects').rglob('index.html')))
+ASSET_ATTRS = ('src', 'href', 'poster', 'srcset', 'data-image', 'data-video',
+               'data-preview', 'data-session', 'data-model', 'data-detail')
+ATTR_NAMES = '|'.join((*ASSET_ATTRS, 'content'))
+ATTR = re.compile(rf"""(?<![\w-])({ATTR_NAMES})\s*=\s*(["'])(.*?)\2""", re.S)
 CSS_URL = re.compile(r'url\(\s*[\"\']?([^\)\"\']+)')
 EXISTING_VIDEO = {'assets/showreel.mp4', 'assets/showreel-10bit.mp4'}
 
@@ -52,10 +55,15 @@ class References(HTMLParser):
     def __init__(self):
         super().__init__()
         self.urls = []
+        self.oss_preconnect = False
 
     def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == 'link' and attributes.get('rel') == 'preconnect' and attributes.get('href') == ORIGIN:
+            self.oss_preconnect = True
+        image_meta = tag == 'meta' and attributes.get('property') == 'og:image'
         for key, value in attrs:
-            if value and key in ('src', 'href', 'poster', 'srcset', 'data-image', 'data-video', 'data-preview', 'data-session', 'data-model', 'data-detail'):
+            if value and (key in ASSET_ATTRS or (image_meta and key == 'content')):
                 if key == 'srcset':
                     self.urls.extend(part.strip().split()[0] for part in value.split(','))
                 else:
@@ -68,6 +76,8 @@ def prepare(output):
     if output.is_relative_to(ROOT):
         raise ValueError('Output must be outside the repository.')
     assets, pending = set(), list(PAGES)
+    page_assets = {name: {} for name in PAGES}
+    preconnected = set()
     while pending:
         name = pending.pop()
         path = ROOT / name
@@ -79,11 +89,16 @@ def prepare(output):
             refs.urls.extend(json.loads(source).get('assets', []))
         elif path.suffix != '.css':
             refs.feed(source)
+            if refs.oss_preconnect:
+                preconnected.add(name)
         for url in refs.urls + CSS_URL.findall(source):
             asset = local_asset(url, path.parent)
-            if asset and asset not in assets and asset not in EXISTING_VIDEO:
-                assets.add(asset)
-                pending.append(asset)
+            if asset and asset not in EXISTING_VIDEO:
+                if name in page_assets:
+                    page_assets[name][url] = asset
+                if asset not in assets:
+                    assets.add(asset)
+                    pending.append(asset)
     files = {name: {'sha256': digest(ROOT / name), 'bytes': (ROOT / name).stat().st_size}
              for name in sorted(assets)}
     release = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:16]
@@ -103,7 +118,7 @@ def prepare(output):
             key, quote, value = match.groups()
 
             def replace_url(url):
-                asset = local_asset(url, path.parent)
+                asset = page_assets[name].get(unescape(url))
                 if not asset:
                     return url
                 parsed = urlsplit(url)
@@ -118,8 +133,8 @@ def prepare(output):
             return f'{key}={quote}{value}{quote}'
 
         source = ATTR.sub(rewrite, source)
-        source = source.replace(f'  <link rel="preconnect" href="{ORIGIN}" crossorigin />\n', '')
-        source = source.replace('</head>', f'  <link rel="preconnect" href="{ORIGIN}" crossorigin />\n</head>')
+        if name not in preconnected:
+            source = source.replace('</head>', f'  <link rel="preconnect" href="{ORIGIN}" crossorigin />\n</head>')
         target = output / 'pages' / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(source)
@@ -129,12 +144,14 @@ def prepare(output):
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print(f'Prepared {len(files)} assets, {sum(item["bytes"] for item in files.values()) / 1048576:.2f} MiB.')
     print(f'Upload contents of {output / "upload"} to the bucket root, preserving paths.')
-    print('Live pages are unchanged. Font CORS must allow https://furinaaa-cancan.github.io.')
+    print(f'Font, fetch and WebGL texture requests need CORS for {SITE_ORIGIN}.')
 
 
 def verify_and_activate(output):
     manifest = json.loads((output / 'manifest.json').read_text())
     # Check source and package freshness before any network request or write.
+    if set(manifest['pages']) != set(PAGES) or set(manifest['prepared_pages']) != set(PAGES):
+        raise ValueError('Site pages changed; prepare again.')
     for name, expected in manifest['pages'].items():
         if digest(ROOT / name) != expected:
             raise ValueError(f'Source changed; prepare again: {name}')
@@ -156,7 +173,7 @@ def verify_and_activate(output):
             expected = (expected,) if isinstance(expected, str) else expected
             if expected and res.headers.get_content_type() not in expected:
                 raise ValueError(f'Wrong remote Content-Type: {name}')
-            if (Path(name).suffix in ('.woff2', '.m4a', '.json', '.glb') or name.startswith('assets/rem-lab/modeling/rem-studio-surfaces/')) and res.headers.get('Access-Control-Allow-Origin') not in ('*', SITE_ORIGIN):
+            if (Path(name).suffix in ('.woff2', '.m4a', '.json', '.glb', '.bin') or name.startswith('assets/rem-lab/modeling/rem-studio-surfaces/')) and res.headers.get('Access-Control-Allow-Origin') not in ('*', SITE_ORIGIN):
                 raise ValueError(f'Asset CORS is missing: {name}')
     for name in sorted(EXISTING_VIDEO):
         with urlopen(Request(f'{ORIGIN}/{Path(name).name}', method='HEAD'), timeout=30) as res:
@@ -165,7 +182,7 @@ def verify_and_activate(output):
     # All verification must pass before changing any source HTML.
     for name in PAGES:
         shutil.copyfile(output / 'pages' / name, ROOT / name)
-    print('Verified all remote assets and font CORS; updated the source pages.')
+    print('Verified remote resource headers and updated the source pages.')
     print('Preview and review the diff before committing and publishing.')
 
 

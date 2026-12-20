@@ -3,6 +3,28 @@
 // its music, but browsers only autoplay muted video, so the sound button plays it once
 // from the top with the soundtrack, then the loop goes back to muted.
 (() => {
+  const demos = document.querySelectorAll('video[data-demo]');
+  if ('IntersectionObserver' in window) {
+    const posters = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        posters.unobserve(target);
+        target.poster = target.dataset.preview;
+      }
+    }, { rootMargin: '440px 0px' });
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) entry.target.play().catch(() => { entry.target.controls = true; });
+        else entry.target.pause();
+      }
+    });
+    for (const demo of demos) {
+      posters.observe(demo);
+      demo.controls = false;
+      observer.observe(demo);
+    }
+  }
+
   const box = document.querySelector('[data-showreel]');
   const video = box?.querySelector('video');
   const toggle = box?.querySelector('[data-showreel-toggle]');
@@ -11,7 +33,11 @@
   const sync = () => { box.classList.toggle('is-paused', video.paused); toggle.setAttribute('aria-label', video.paused ? '播放视频' : '暂停视频'); };
   toggle.addEventListener('click', () => { held = !video.paused; video.paused ? video.play().catch(() => {}) : video.pause(); });
   video.addEventListener('play', sync); video.addEventListener('pause', sync);
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !held) video.play().catch(sync); else if (!e.isIntersecting) video.pause(); }).observe(box);
+  // Avoid starting the full movie for a thin strip at the bottom of the page.
+  new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .2 && !held && video.paused) video.play().catch(sync);
+    else if (!entry.isIntersecting) video.pause();
+  }, { threshold: [0, .2] }).observe(box);
   sync();
 
   // Controls show while the pointer moves (or after a tap) and fade out after 2 s of stillness.

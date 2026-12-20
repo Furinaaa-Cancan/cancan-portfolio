@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>COOL Corner · 3D Cold Drinks Workshop — REM Lab</title>
   <meta name="description" content="REM Lab 互动 3D 作品：17:45 黄昏街角由体素蕾姆掌勺的冷饮工坊，收录 75 科属 456 款开源体素水果与 4 页手工志。" />
-  <link rel="icon" type="image/svg+xml" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/393a225ffac07341/assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/e9c5d7b3256c71e8/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="preconnect" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com" crossorigin />
-  <link rel="preconnect" href="https://furinaaa-cancan.github.io" crossorigin />
+  <link rel="preconnect" href="https://furinaaa-cancan.github.io" />
   <script type="importmap">{"imports":{"three":"../3d/viewer/lib/three.module.min.js"}}</script>
+  <template id="plinth-modules">
+    <link rel="modulepreload" href="../3d/viewer/lib/three.module.min.js">
+    <link rel="modulepreload" href="../3d/viewer/lib/loaders/GLTFLoader.js">
+    <link rel="modulepreload" href="../3d/viewer/lib/utils/BufferGeometryUtils.js">
+  </template>
   <style>
     :root {
       --bg: #f5f0e6;
@@ -35,7 +40,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { }
     body {
       margin: 0;
       background: var(--bg);
@@ -213,6 +218,7 @@
       width: 100%;
       height: clamp(560px, 80vh, 860px);
     }
+    .cinema-viewport.offscreen { content-visibility: hidden; }
     .cinema-viewport iframe {
       display: block; width: 100%; height: 100%; border: 0;
       pointer-events: none; /* Guarantees zero wheel scroll-trapping! */
@@ -246,8 +252,6 @@
 
     .cinema-wrap:fullscreen { margin: 0; border: 0; display: flex; flex-direction: column; }
     .cinema-wrap:fullscreen .cinema-viewport { flex: 1; height: auto; }
-    .cinema-wrap:fullscreen iframe { pointer-events: auto; }
-    .cinema-wrap:fullscreen .cinema-gate { display: none; }
 
     /* ---- SECTION 02: Museum Botanical Specimen Plinth & Live SVG Radar ---- */
     .atlas-band {
@@ -612,6 +616,7 @@
     .closing-foot a:hover { color: #f4efe6; }
 
     @media (max-width: 960px) {
+      .hero-row, .atlas-archive, .craft-layout { grid-template-columns: minmax(0, 1fr); }
       .hero-title, .hero-side,
       .plinth-col, .ledger-col,
       .sys-stage, .craft-chapters { grid-column: 1 / -1; position: static; }
@@ -621,6 +626,10 @@
       .radar-box { align-items: flex-start; }
     }
     @media (max-width: 600px) {
+      .rem-swatches { flex-wrap: wrap; justify-content: center; gap: 7px; }
+      .cinema-hud { flex-wrap: wrap; gap: 8px; }
+      .hud-controls { width: 100%; gap: 6px; }
+      .hud-controls .hud-btn { display: grid; place-items: center; flex: 1; min-height: 44px; padding: 6px; text-align: center; }
       .ledger-head, .ledger-row { grid-template-columns: 52px 1fr 62px; }
       .lr-fam, .ledger-head span:nth-child(3) { display: none; }
       .craft-item { grid-template-columns: 1fr; gap: 8px; }
@@ -671,22 +680,22 @@
         <div class="cinema-hud">
           <span class="hud-status"><i aria-hidden="true"></i>COOL CORNER 3D · FINE-VOXEL REM</span>
           <div class="hud-controls">
-            <button class="hud-btn" id="btn-engage" type="button">Enter 3D Control</button>
+            <button class="hud-btn" id="btn-engage" type="button" aria-pressed="false">Enter 3D Control</button>
             <button class="hud-btn" id="btn-expand" type="button">Fullscreen ↗</button>
             <a class="hud-btn" href="https://furinaaa-cancan.github.io/voxel-cold-workshop/" target="_blank" rel="noopener">New Tab ↗</a>
           </div>
         </div>
         <div class="cinema-viewport" id="cinema-viewport">
           <iframe
-            src="https://furinaaa-cancan.github.io/voxel-cold-workshop/"
             title="COOL Corner — Rem's 3D Cold Drinks Workshop"
             allow="fullscreen; autoplay"
             allowfullscreen
-            loading="lazy"
+            inert
+            loading="eager"
           ></iframe>
           <div class="cinema-gate" id="cinema-gate" role="button" tabindex="0" aria-label="点击进入 3D 冷饮工坊互动">
             <span class="gate-cta"><i aria-hidden="true"></i>Click to Enter 3D · 控制体素蕾姆</span>
-            <span class="gate-sub">默认释放滚轮以确保页面丝滑滚动 · 进入后按 Esc 或点右上角随时退出控制</span>
+            <span class="gate-sub">默认释放滚轮以确保页面丝滑滚动 · 进入后点上方按钮即可退出控制</span>
           </div>
         </div>
       </div>
@@ -696,7 +705,7 @@
     <section class="atlas-band" id="atlas" aria-labelledby="atlas-title">
       <header class="atlas-header" data-reveal>
         <div>
-          <span class="kicker">02 / OPEN BOTANICAL ARCHIVE · CC BY 4.0</span>
+          <span class="kicker">02 / <a href="https://github.com/Furinaaa-Cancan/voxel-cold-workshop/tree/main/fruit-atlas">Voxel Fruit Atlas · Furinaaa-Cancan</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
           <h2 id="atlas-title">456 <em>Specimens.</em></h2>
         </div>
       </header>
@@ -960,9 +969,6 @@
   </footer>
 
   <script type="module">
-    import * as THREE from 'three';
-    import { GLTFLoader } from '../3d/viewer/lib/loaders/GLTFLoader.js';
-
     // ---- 1. Scroll Progress, Reveal & Dark-Header Sync ----
     const progressEl = document.querySelector('.progress-bar i');
     const stageEl = document.getElementById('live-stage');
@@ -997,20 +1003,53 @@
     const btnEngage = document.getElementById('btn-engage');
     const btnExpand = document.getElementById('btn-expand');
 
+    const gameFrame = vp.querySelector('iframe');
+    const fullGame = shell.querySelector('a[target="_blank"]');
+    function loadStage() {
+      if (!gameFrame.hasAttribute('src')) gameFrame.src = fullGame.href;
+    }
+    const stageObserver = new IntersectionObserver(([entry]) => {
+      const visible = entry.intersectionRatio >= .001;
+      vp.classList.toggle('offscreen', !visible);
+      if (visible) loadStage();
+    }, { rootMargin: `-${document.querySelector('.topbar').offsetHeight}px 0px 0px`, threshold: .001 });
+
+    // A direct link to the atlas or journal should not boot an offscreen game.
+    if (location.hash === '#atlas' || location.hash === '#craft') {
+      window.addEventListener('load', () => stageObserver.observe(vp), { once: true });
+    } else {
+      loadStage();
+      stageObserver.observe(vp);
+    }
+
     function setEngaged(on) {
+      if (on) loadStage();
       vp.classList.toggle('engaged', on);
       btnEngage.classList.toggle('live', on);
-      btnEngage.textContent = on ? 'Release Scroll (Esc)' : 'Enter 3D Control';
+      btnEngage.setAttribute('aria-pressed', String(on));
+      btnEngage.textContent = on ? 'Release Scroll' : 'Enter 3D Control';
+      gameFrame.inert = !on;
+      gate.inert = on;
+      (on ? gameFrame : btnEngage).focus({ preventScroll: true });
     }
     gate.addEventListener('click', () => setEngaged(true));
     gate.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setEngaged(true); } });
     btnEngage.addEventListener('click', () => setEngaged(!vp.classList.contains('engaged')));
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && vp.classList.contains('engaged') && !document.fullscreenElement) setEngaged(false); });
+    function releaseOnEscape(event) {
+      if (event.key === 'Escape' && vp.classList.contains('engaged') && !document.fullscreenElement) setEngaged(false);
+    }
+    window.addEventListener('keyup', releaseOnEscape);
+    function bindGameKeys() {
+      gameFrame.contentDocument?.addEventListener('keyup', releaseOnEscape);
+    }
+    gameFrame.addEventListener('load', bindGameKeys);
+    bindGameKeys();
     btnExpand.addEventListener('click', async () => {
       try {
         if (document.fullscreenElement === shell) await document.exitFullscreen();
         else if (shell.requestFullscreen) { setEngaged(true); await shell.requestFullscreen(); }
-      } catch { window.open('https://furinaaa-cancan.github.io/voxel-cold-workshop/', '_blank', 'noopener'); }
+        else fullGame.click();
+      } catch { fullGame.click(); }
     });
     document.addEventListener('fullscreenchange', () => {
       btnExpand.textContent = document.fullscreenElement === shell ? 'Exit Fullscreen ↙' : 'Fullscreen ↗';
@@ -1018,6 +1057,7 @@
 
     // ---- 3. Real-Time Retina 3D GLB Botanical Specimen Plinth + Live SVG Radar ----
     const ATLAS = 'https://furinaaa-cancan.github.io/voxel-cold-workshop/atlas/';
+    const sameOriginAtlas = new URL(ATLAS, location.href).origin === location.origin;
     const ledger = document.getElementById('ledger-list');
     const plinthStage = document.getElementById('plinth-stage');
     const plCode = document.getElementById('pl-code');
@@ -1028,137 +1068,62 @@
     const radarPoly = document.getElementById('radar-poly');
     const filterBtns = [...document.querySelectorAll('.af-btn')];
 
-    // Setup crisp Retina Three.js studio stage
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    plinthStage.prepend(renderer.domElement);
+    let plinth;
+    let plinthReady;
+    let nearAtlas = false;
+    let selectedId;
+    let mountedId;
+    let pendingModel;
+    const loadingLabel = plinthStage.querySelector('.plinth-loading');
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 4 / 3.5, 0.1, 40);
-    camera.position.set(0, 0.55, 3.35);
-    camera.lookAt(0, 0, 0);
-
-    // 3-point warm museum lighting
-    scene.add(new THREE.HemisphereLight(0xfff9f0, 0xd8cbb8, 1.15));
-    const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.55);
-    keyLight.position.set(3.2, 4.8, 4.0);
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xc2dfff, 0.72);
-    rimLight.position.set(-3.8, 2.4, -3.0);
-    scene.add(rimLight);
-    const fillLight = new THREE.DirectionalLight(0xffdfc4, 0.45);
-    fillLight.position.set(-2.5, -1.2, 2.5);
-    scene.add(fillLight);
-
-    // Soft grounded shadow disc
-    const shadowCanvas = document.createElement('canvas');
-    shadowCanvas.width = 128; shadowCanvas.height = 128;
-    const sctx = shadowCanvas.getContext('2d');
-    const sg = sctx.createRadialGradient(64, 64, 4, 64, 64, 60);
-    sg.addColorStop(0, 'rgba(27,23,20,0.22)');
-    sg.addColorStop(0.6, 'rgba(27,23,20,0.08)');
-    sg.addColorStop(1, 'rgba(27,23,20,0)');
-    sctx.fillStyle = sg; sctx.fillRect(0, 0, 128, 128);
-    const shadowMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.75, 1.75),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false })
-    );
-    shadowMesh.rotation.x = -Math.PI / 2;
-    shadowMesh.position.y = -0.82;
-    scene.add(shadowMesh);
-
-    const pedestal = new THREE.Group();
-    scene.add(pedestal);
-
-    function resizePlinth() {
-      const r = plinthStage.getBoundingClientRect();
-      if (r.width < 1 || r.height < 1) return;
-      renderer.setSize(r.width, r.height, false);
-      camera.aspect = r.width / r.height;
-      camera.updateProjectionMatrix();
-    }
-    new ResizeObserver(resizePlinth).observe(plinthStage);
-    resizePlinth();
-
-    // Drag-to-rotate 360° with smooth inertia (never intercepts page wheel scroll!)
-    let dragging = false, lastX = 0, lastY = 0;
-    let targetYaw = 0.45, targetPitch = 0.14;
-    let curYaw = 0.45, curPitch = 0.14;
-    plinthStage.addEventListener('pointerdown', (e) => {
-      dragging = true; lastX = e.clientX; lastY = e.clientY;
-      plinthStage.setPointerCapture(e.pointerId);
-    });
-    plinthStage.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      targetYaw += (e.clientX - lastX) * 0.011;
-      targetPitch = Math.max(-0.85, Math.min(0.85, targetPitch + (e.clientY - lastY) * 0.009));
-      lastX = e.clientX; lastY = e.clientY;
-    });
-    const endDrag = () => { dragging = false; };
-    plinthStage.addEventListener('pointerup', endDrag);
-    plinthStage.addEventListener('pointercancel', endDrag);
-
-    let plinthVisible = true;
-    new IntersectionObserver((es) => { plinthVisible = es[0].isIntersecting; }, { threshold: 0.02 }).observe(plinthStage);
-
-    let lastT = performance.now();
-    function tick3D(now) {
-      requestAnimationFrame(tick3D);
-      const dt = Math.min(0.05, (now - lastT) / 1000);
-      lastT = now;
-      if (!plinthVisible) return;
-      if (!dragging) targetYaw += dt * 0.42;
-      curYaw += (targetYaw - curYaw) * 0.12;
-      curPitch += (targetPitch - curPitch) * 0.12;
-      pedestal.rotation.y = curYaw;
-      pedestal.rotation.x = curPitch;
-      pedestal.position.y = Math.sin(now * 0.0018) * 0.035;
-      renderer.render(scene, camera);
-    }
-    requestAnimationFrame(tick3D);
-
-    const gltfLoader = new GLTFLoader();
-    const modelCache = new Map();
-    let loadSeq = 0;
-    let activeModel = null;
-
-    function mountModel(group) {
-      if (activeModel) pedestal.remove(activeModel);
-      activeModel = group;
-      pedestal.add(group);
-      plinthStage.classList.remove('loading');
-    }
-
-    function loadFruitGLB(id) {
-      const seq = ++loadSeq;
-      if (modelCache.has(id)) {
-        mountModel(modelCache.get(id));
+    async function loadFruitGLB(id) {
+      if (!nearAtlas || pendingModel?.id === id) return;
+      pendingModel?.controller.abort();
+      pendingModel = null;
+      if (mountedId === id || plinth?.has(id)) {
+        if (mountedId !== id) plinth.mount(id);
+        mountedId = id;
+        plinthStage.classList.remove('loading');
         return;
       }
+      const controller = new AbortController();
+      pendingModel = { id, controller };
+      loadingLabel.textContent = 'Loading 3D GLB…';
       plinthStage.classList.add('loading');
-      gltfLoader.load(
-        ATLAS + 'models/' + encodeURIComponent(id) + '.glb',
-        (gltf) => {
-          const root = new THREE.Group();
-          const obj = gltf.scene;
-          const box = new THREE.Box3().setFromObject(obj);
-          const size = box.getSize(new THREE.Vector3());
-          const center = box.getCenter(new THREE.Vector3());
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const scale = 1.48 / maxDim;
-          obj.scale.setScalar(scale);
-          obj.position.sub(center.multiplyScalar(scale));
-          root.add(obj);
-          modelCache.set(id, root);
-          if (seq === loadSeq) mountModel(root);
-        },
-        undefined,
-        () => { if (seq === loadSeq) plinthStage.classList.remove('loading'); }
-      );
+      const filename = encodeURIComponent(id) + '.glb';
+      // Reuse the game's cached strawberry on the same origin. External previews have a local copy.
+      const url = id === FALLBACK[0].id && !sameOriginAtlas ? './' + filename : ATLAS + 'models/' + filename;
+      try {
+        plinthReady ??= import('./plinth.js').then(({ createPlinth }) => {
+          plinth = createPlinth(plinthStage);
+          return plinth;
+        }).catch(error => { plinthReady = null; throw error; });
+        const [viewer, buffer] = await Promise.all([
+          plinthReady,
+          fetch(url, { signal: controller.signal })
+            .then(response => {
+              if (!response.ok) throw new Error(String(response.status));
+              return response.arrayBuffer();
+            })
+        ]);
+        if (controller.signal.aborted) return;
+        const model = await viewer.decode(buffer);
+        if (controller.signal.aborted) return;
+        viewer.mount(id, model);
+        mountedId = id;
+        plinthStage.classList.remove('loading');
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          loadingLabel.textContent = '3D 加载失败 · 点击标本重试';
+          console.warn('Could not load specimen', id, error);
+        }
+      } finally {
+        if (pendingModel?.controller === controller) pendingModel = null;
+      }
     }
+    plinthStage.addEventListener('click', () => {
+      if (selectedId && selectedId !== mountedId) loadFruitGLB(selectedId);
+    });
 
     const FALLBACK = [
       { id: 'ST-01_florida_brilliance', family: 'strawberry', name: 'Florida Brilliance', ripe: '亮红', note: '中等大小，轮廓稳定的亮红锥形。', skin: ['#A94443','#B95250','#C9675D'], flesh: ['#dc7f7e','#e2918a'], flavor: { sweet: 76, tart: 41, creamy: 36, fresh: 80, exotic: 15 } },
@@ -1190,6 +1155,7 @@
       const colors = [...(f.skin || []).slice(0, 3), ...(f.flesh || []).slice(0, 2)];
       plSwatches.innerHTML = colors.map(c => `<i style="background:${c}" title="${c}"></i>`).join('') + `<span>${f.ripe || ''}</span>`;
       updateRadar(f.flavor);
+      selectedId = f.id;
       loadFruitGLB(f.id);
     }
 
@@ -1226,7 +1192,11 @@
           <span class="lr-fam">${(f.family || '').replace(/_/g, ' ')}</span>
           <span class="lr-dots">${dots.map(c => `<i style="background:${c}"></i>`).join('')}</span>
         `;
-        li.addEventListener('mouseenter', () => showSpecimen(f, li));
+        let hoverTimer;
+        li.addEventListener('mouseenter', () => {
+          hoverTimer = setTimeout(() => { if (li.isConnected) showSpecimen(f, li); }, 80);
+        });
+        li.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
         li.addEventListener('click', () => showSpecimen(f, li));
         ledger.appendChild(li);
       });
@@ -1242,15 +1212,31 @@
     document.getElementById('btn-shuffle').addEventListener('click', () => renderLedger(pickList(currentFam)));
 
     renderLedger(FALLBACK);
-    fetch(ATLAS + 'catalog-index.json')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        if (Array.isArray(d?.fruits) && d.fruits.length) {
-          allFruits = d.fruits;
-          renderLedger(pickList(currentFam));
-        }
-      })
-      .catch(() => {});
+    const atlasObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      atlasObserver.disconnect();
+      document.head.append(document.getElementById('plinth-modules').content);
+      nearAtlas = true;
+      loadFruitGLB(selectedId);
+      fetch(ATLAS + 'catalog-index.json')
+        .then(response => {
+          if (!response.ok) throw new Error(String(response.status));
+          return response.json();
+        })
+        .then(({ fruits }) => {
+          if (!Array.isArray(fruits) || !fruits.length) return;
+          allFruits = fruits;
+          const list = pickList(currentFam);
+          const selected = fruits.find(fruit => fruit.id === selectedId);
+          if (selected && currentFam === 'featured') {
+            renderLedger([selected, ...list.filter(fruit => fruit.id !== selectedId)].slice(0, 10));
+          } else {
+            renderLedger(list);
+          }
+        })
+        .catch(error => console.warn('Could not load fruit catalog', error));
+    }, { rootMargin: '300px 0px' });
+    atlasObserver.observe(document.querySelector('.atlas-archive'));
 
     // ---- 4. Interactive Craft & Systems Stage ----
     const craftItems = [...document.querySelectorAll('.craft-item')];

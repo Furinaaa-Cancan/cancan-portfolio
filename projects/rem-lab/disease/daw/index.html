@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>REM DAW · 多轨台</title>
-<link rel="icon" type="image/svg+xml" href="app/logo.svg">
+<link id="project-manifest" rel="preload" as="fetch" crossorigin href="project.31310d92e32757a3.json">
 <link rel="stylesheet" href="app/daw.css?v=20261209">
+<script type="module" src="app/main.js?v=26fbf2e87848"></script>
+<link rel="modulepreload" href="app/project.js">
+<link rel="modulepreload" href="app/drawer.js">
+<link rel="modulepreload" href="app/view.js">
+<link rel="modulepreload" href="app/host.js">
+<link rel="modulepreload" href="app/store.js">
+<link rel="modulepreload" href="app/audio.js">
+<link rel="modulepreload" href="app/diff.js">
+<link rel="modulepreload" href="app/side.js">
+<link rel="modulepreload" href="app/ui.js">
+<link rel="icon" type="image/svg+xml" href="app/logo.svg">
 <link rel="preconnect" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com" crossorigin />
 </head>
 <body>
@@ -139,6 +150,5 @@
 <div class="overlay-bg" id="help-bg" hidden><div class="help"><h3>快捷键</h3><div class="cols" id="help-list"></div></div></div>
 <div id="toast"></div>
 <div class="loading" id="loading">正在载入工程…</div>
-<script type="module" src="app/main.js?v=c62257ff501b"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // 音频引擎：Web Audio 缓冲区（按需解码、LRU 释放）、同步起播、A/B 版本无缝切换（两条同时在放，只换增益）、循环、拼接候选试听。
-import { S, emit, dbToGain, verById, trackById, clamp } from './store.js';
+import { S, emit, dbToGain, verById, trackById, clamp, toast } from './store.js';
 
 import { BASE } from './project.js';
 const LIMIT = 8;                         // 最多同时留在内存里的解码缓冲（每条立体声 4 分钟约 80 MB）
@@ -7,7 +7,7 @@ const LIMIT = 8;                         // 最多同时留在内存里的解码
 class Engine {
   constructor() {
     this.ctx = null; this.buf = new Map(); this.pending = new Map(); this.lru = [];
-    this.voices = new Map(); this.t0Ctx = 0; this.t0 = 0; this.stopTimer = null; this.busy = 0; this.tok = 0;
+    this.voices = new Map(); this.t0Ctx = 0; this.t0 = 0; this.stopTimer = null; this.busy = 0; this.tok = 0; this.starting = false;
     this.levels = [0, 0];
   }
 
@@ -89,8 +89,7 @@ class Engine {
   }
   now() { return S.play.playing && this.ctx ? this.posAt(this.ctx.currentTime) : S.play.t; }
 
-  voice(spec, when, pos) {
-    const buf = this.buf.get(BASE + spec.file); if (!buf) return;
+  voice(spec, buf, when, pos) {
     const ctx = this.ctx, src = ctx.createBufferSource();
     src.buffer = buf;
     const L = S.loop;
@@ -113,55 +112,79 @@ class Engine {
   }
 
   async start(t) {
-    const ctx = this.ensure(), tok = ++this.tok;      // 解码期间又点了播放/暂停/别的候选：只让最后一次生效
-    await ctx.resume();
+    const tok = ++this.tok;
     this.stopAll(); clearTimeout(this.stopTimer);
-    const specs = this.specs();
-    await Promise.all(specs.map((s) => this.load(s.file).catch((e) => console.error(e))));
-    if (tok !== this.tok) return;
-    this.stopAll();
-    const when = ctx.currentTime + 0.05;
-    this.t0Ctx = when; this.t0 = t;
-    for (const s of specs) this.voice(s, when, t);
-    S.play.playing = true; S.play.from = t;
-    if (S.audition) {
-      const end = S.audition.t1;
-      this.stopTimer = setTimeout(() => { S.audition = null; this.pause(); emit('audition'); }, Math.max(0, (end - t) * 1000 + 80));
-    }
+    this.starting = true; S.play.playing = false; S.play.t = t; S.play.from = t;
     emit('play');
+    try {
+      const ctx = this.ensure();
+      await ctx.resume();
+      if (tok !== this.tok) return;
+      // 先同步起播所有可听声部，未缓存的静音对比版本随后按当前播放位置加入。
+      const all = this.specs();
+      const specs = all.filter(s => !s.ver || s.ver === S.active || this.isLoaded(s.file));
+      const buffers = await Promise.all(specs.map((s) => this.load(s.file)));
+      if (tok !== this.tok) return;
+      const when = ctx.currentTime + 0.05, pos = S.play.t;
+      this.t0Ctx = when; this.t0 = pos;
+      specs.forEach((s, i) => this.voice(s, buffers[i], when, pos));
+      this.starting = false; S.play.playing = true; S.play.from = pos;
+      if (S.audition) {
+        this.stopTimer = setTimeout(() => { S.audition = null; this.pause(); emit('audition'); }, Math.max(0, (S.audition.t1 - pos) * 1000 + 80));
+      }
+      emit('play');
+      if (specs.length < all.length) this.sync();
+    } catch (error) {
+      if (tok === this.tok) this.playbackFailed(error);
+    }
   }
-  pause() { this.tok++; if (S.play.playing) S.play.t = this.now(); this.stopAll(); S.play.playing = false; clearTimeout(this.stopTimer); emit('play'); }
+  playbackFailed(error) {
+    console.error(error);
+    this.pause();
+    if (S.audition) { S.audition = null; emit('audition'); }
+    toast('音频载入失败，请再次播放');
+  }
+  pause() { this.tok++; this.starting = false; if (S.play.playing) S.play.t = this.now(); this.stopAll(); S.play.playing = false; clearTimeout(this.stopTimer); emit('play'); }
   toggle() {
-    if (S.play.playing) { if (S.audition) { S.audition = null; emit('audition'); } this.pause(); }
+    if (S.play.playing || this.starting) { if (S.audition) { S.audition = null; emit('audition'); } this.pause(); }
     else this.start(S.play.t >= S.pj.duration - 0.05 ? 0 : S.play.t);     // 已经在结尾：从头放
   }
   stop() {
     if (S.audition) { S.audition = null; emit('audition'); }
-    const back = S.play.playing ? S.play.from : 0;
+    const back = this.starting || S.play.playing ? S.play.from : 0;
     this.pause(); S.play.t = back; emit('seek');
   }
   seek(t) {
     t = clamp(t, 0, S.pj.duration);
     if (S.audition) { S.audition = null; emit('audition'); }
-    if (S.play.playing) this.start(t); else { S.play.t = t; emit('seek'); }
+    if (S.play.playing || this.starting) this.start(t); else { S.play.t = t; emit('seek'); }
   }
 
   // 播放中改了静音/独奏/音量/版本：只增删需要的声部、渐变增益，不重启
   async sync() {
+    if (this.starting) { this.start(S.play.t); emit('mix'); return; }
     if (!S.play.playing || !this.ctx) { emit('mix'); return; }
+    const tok = this.tok;
     const ctx = this.ctx, specs = this.specs(), keys = new Set(specs.map((s) => s.key));
+    // 用户提前切到仍在下载的版本时，暂停时间线，载入后从切换位置恢复。
+    if (specs.some(s => s.ver === S.active && !this.voices.has(s.key) && !this.isLoaded(s.file))) {
+      this.start(Math.max(0, this.now())); emit('mix'); return;
+    }
     for (const [k, v] of [...this.voices]) {
       if (!keys.has(k)) { v.g.gain.setTargetAtTime(0, ctx.currentTime, 0.01); try { v.src.stop(ctx.currentTime + 0.06); } catch (e) { /* */ } this.voices.delete(k); }
     }
     for (const s of specs) {
       const v = this.voices.get(s.key);
       if (v) { v.g.gain.setTargetAtTime(s.gain, ctx.currentTime, 0.012); v.pn.pan.setTargetAtTime(clamp(s.pan, -1, 1), ctx.currentTime, 0.02); continue; }
-      this.load(s.file).then(() => {
-        if (!S.play.playing || this.voices.has(s.key)) return;
-        if (!this.specs().some((x) => x.key === s.key)) return;
-        const when = this.ctx.currentTime + 0.04;
-        this.voice(s, when, this.posAt(when));
-      }).catch((e) => console.error(e));
+      this.load(s.file).then((buffer) => {
+        if (tok !== this.tok || this.voices.has(s.key)) return;
+        const latest = this.specs().find((x) => x.key === s.key);
+        if (!latest) return;
+        const when = ctx.currentTime + 0.04;
+        this.voice(latest, buffer, when, this.posAt(when));
+      }).catch((error) => {
+        if (tok === this.tok && this.specs().some(x => x.key === s.key && (!x.ver || x.ver === S.active))) this.playbackFailed(error);
+      });
     }
     emit('mix');
   }

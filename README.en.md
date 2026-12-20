@@ -82,4 +82,4 @@ With Python 3 installed, run this command from the repository root:
 python3 tools/preview.py 8767
 ```
 
-Open [http://127.0.0.1:8767/](http://127.0.0.1:8767/) in your browser. No build step is required. The DISEASE DAW uses the preview server to load its published project files and requires an internet connection.
+Open [http://127.0.0.1:8767/](http://127.0.0.1:8767/) in your browser. No build step is required. By default, the preview reads DAW media from the published release and the workshop game from its own site. To use local files, append `--daw-project "path/to/multitrack-project"` and/or `--workshop "path/to/workshop-checkout"` to the command. The server verifies the DAW release and serves the workshop from its `app/dist` and `fruit-atlas/models` directories.

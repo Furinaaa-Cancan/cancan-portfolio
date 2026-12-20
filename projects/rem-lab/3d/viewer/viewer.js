@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { MeshoptDecoder } from './lib/meshopt_decoder.module.js';
+import { DRACOLoader } from './lib/loaders/DRACOLoader.js';
 import { OrbitControls } from './lib/controls/OrbitControls.js';
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js';
 
@@ -50,7 +50,29 @@ function makePlinth() {
   return plinth;
 }
 
-async function refineMaterials(model, manifestURL, draw) {
+// The embedded viewport can be hidden by the gallery or scrolled off screen.
+function observeViewport() {
+  let intersects = false;
+  let visibleAgain, resume;
+  function update() {
+    if (intersects && !document.hidden) {
+      resume?.();
+      visibleAgain = resume = null;
+    } else {
+      visibleAgain ??= new Promise(resolve => { resume = resolve; });
+    }
+  }
+  update();
+  new IntersectionObserver(([entry]) => {
+    intersects = entry.isIntersecting;
+    update();
+  }).observe(viewport);
+  document.addEventListener('visibilitychange', update);
+  return () => visibleAgain;
+}
+
+async function refineMaterials(model, manifestURL, draw, waitForView) {
+  await waitForView();
   const response = await fetch(manifestURL);
   if (!response.ok) throw new Error('材质清单加载失败');
   const {assets} = await response.json();
@@ -70,12 +92,14 @@ async function refineMaterials(model, manifestURL, draw) {
       const materials = surfaces.get(name);
       if (!materials?.size) continue;
       try {
+        await waitForView();
         const image = new Image();
         image.crossOrigin = 'anonymous';
         image.decoding = 'async';
         image.src = new URL(name, response.url).href;
         await image.decode();
         await new Promise(requestAnimationFrame);
+        await waitForView();
         const previews = new Set([...materials].map(material => material.map));
         const detail = previews.values().next().value.clone();
         detail.source = new THREE.Source(image);
@@ -95,7 +119,13 @@ async function refineMaterials(model, manifestURL, draw) {
 }
 
 export async function start() {
+  const waitForView = observeViewport();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const draco = new DRACOLoader().setDecoderPath(new URL('./lib/draco/', import.meta.url).href);
+  draco.preload();
+  const modelURL = document.querySelector('#model-file').href;
+  const model = new GLTFLoader().setDRACOLoader(draco).loadAsync(modelURL)
+    .finally(() => draco.dispose());
   renderer.setClearColor(0, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const canvas = renderer.domElement;
@@ -103,8 +133,7 @@ export async function start() {
   viewport.prepend(canvas);
 
   const scene = new THREE.Scene();
-  const modelURL = document.querySelector('link[as="fetch"]').href;
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(modelURL);
+  const gltf = await model;
   const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   gltf.scene.traverse(({material}) => {
     if (material?.map) material.map.anisotropy = anisotropy;
@@ -122,7 +151,7 @@ export async function start() {
   controls.minZoom = .12;
   controls.maxZoom = 20;
   const views = {
-    full: { point: new THREE.Vector3(0, .47, .012), angle: [0, .12, 1], zoom: 1, title: 'Rem', name: '蕾姆', note: '雨夜清吧' },
+    full: { point: new THREE.Vector3(0, .47, .012), angle: [0, .12, 1], zoom: 1, title: 'Rem', name: '蕾姆', note: '全身比例与服装轮廓' },
     face: { point: new THREE.Vector3(.00005, .87378, .03669), angle: [.08, .035, 1], zoom: 3.5, title: 'Face', name: '面部', note: '刘海、瞳色与发饰' },
     upper: { point: new THREE.Vector3(.00017, .58, .08106), angle: [-.14, .04, 1], zoom: 2.1, title: 'Dress', name: '服装', note: '衣领、腰饰与裙褶' }
   };
@@ -257,7 +286,7 @@ export async function start() {
 
   // Display the same material layers at preview resolution before loading the full atlases.
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    refineMaterials(gltf.scene, document.querySelector('main').dataset.detail, draw)
+    refineMaterials(gltf.scene, document.querySelector('main').dataset.detail, draw, waitForView)
       .catch(error => console.warn('高清材质未能加载', error));
   }));
 }

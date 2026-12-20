@@ -1,13 +1,13 @@
 /* Furinaaa-Cancan — portfolio. Editorial, quiet, no JS.
    Fonts are self-hosted subsets (≈100 KB total) so the page renders the same everywhere. */
 
-@font-face { font-family: "Noto Sans SC Sub"; font-weight: 400; font-display: swap; src: url("fonts/noto-sans-sc-400.woff2?v=6") format("woff2"); }
-@font-face { font-family: "Noto Sans SC Sub"; font-weight: 500; font-display: swap; src: url("fonts/noto-sans-sc-500.woff2?v=6") format("woff2"); }
-@font-face { font-family: "Noto Sans SC Sub"; font-weight: 700; font-display: swap; src: url("fonts/noto-sans-sc-700.woff2?v=6") format("woff2"); }
-@font-face { font-family: "Inter Sub"; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
-@font-face { font-family: "Inter Sub"; font-weight: 500; font-display: swap; src: url("fonts/inter-500.woff2") format("woff2"); }
-@font-face { font-family: "Inter Sub"; font-weight: 600; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
-@font-face { font-family: "Inter Sub"; font-weight: 700; font-display: swap; src: url("fonts/inter-700.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans SC Sub"; font-weight: 400; font-display: swap; src: url("fonts/noto-sans-sc-400.woff2?v=26") format("woff2"); }
+@font-face { font-family: "Noto Sans SC Sub"; font-weight: 500; font-display: swap; src: url("fonts/noto-sans-sc-500.woff2?v=26") format("woff2"); }
+@font-face { font-family: "Noto Sans SC Sub"; font-weight: 700; font-display: swap; src: url("fonts/noto-sans-sc-700.woff2?v=26") format("woff2"); }
+@font-face { font-family: "Inter Sub"; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff2?v=25") format("woff2"); }
+@font-face { font-family: "Inter Sub"; font-weight: 500; font-display: swap; src: url("fonts/inter-500.woff2?v=25") format("woff2"); }
+@font-face { font-family: "Inter Sub"; font-weight: 600; font-display: swap; src: url("fonts/inter-600.woff2?v=25") format("woff2"); }
+@font-face { font-family: "Inter Sub"; font-weight: 700; font-display: swap; src: url("fonts/inter-700.woff2?v=25") format("woff2"); }
 
 :root {
   --bg: #f6f4ef;
@@ -563,3 +563,10 @@ main { max-width: var(--w); margin: 0 auto; padding: 0 var(--gutter); }
 .showreel-sound .waves,.showreel-sound[aria-pressed="true"] .cross{display:none}
 .showreel-sound[aria-pressed="true"] .waves{display:inline}
 @media(max-width:650px){.showreel-bar{gap:6px}.showreel-bar button,.showreel-seek{height:36px}.showreel-toggle{width:36px}.showreel-seek{gap:8px;padding:0 12px;font-size:11px}.showreel-sound{padding:0 10px}.showreel-sound span{display:none}}
+
+@media screen {
+  .limit-previews .stage:not(.nearby)::before,
+  .limit-previews .studio:not(.nearby)::before,
+  .limit-previews .mdl:not(.nearby) .pane::before { background-image: none; }
+  .limit-previews .mdl:not(.nearby) .pane-art img { display: none; }
+}

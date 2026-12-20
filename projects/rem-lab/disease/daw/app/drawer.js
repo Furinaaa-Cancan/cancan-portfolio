@@ -2,7 +2,7 @@
 import { S, on, emit, $, $$, el, clamp, fmt, fmtS, fitCanvas, rgba, xOf, tOf, zoomTo, sectionAt, verById, trackById, persist,
   rafThrottle, saveNotes, dbToGain } from './store.js';
 import { audio } from './audio.js';
-import { drawSpec, selectTrack, layoutOverlay, peaksNow } from './view.js';
+import { drawSpec, getImg, selectTrack, layoutOverlay, peaksNow } from './view.js';
 
 import { BASE } from './project.js';
 const NOTE = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -18,7 +18,12 @@ let cur = { tab: null };               // 当前标签页的元素与缓存
 const dh = () => $('#dh'), dc = () => $('#dc');
 
 // ---------- 外壳：标签、收起、拖动高度 ----------
+let drawerVisible = false;
 export function initDrawer() {
+  new IntersectionObserver(([entry]) => {
+    drawerVisible = entry.isIntersecting;
+    if (drawerVisible && cur.tab === 'spec') redraw();
+  }).observe(dc());
   for (const b of $$('.dtab[data-tab]')) b.addEventListener('click', () => setDrawerTab(b.dataset.tab));
   $('#dt-toggle').addEventListener('click', toggleDrawer);
   const g = $('#drawer-grip');
@@ -146,12 +151,18 @@ function renderSpec() {
   drawSpecTab();
 }
 function drawSpecTab() {
+  if (!drawerVisible) return;
   const { ctx, w, h } = fitCanvas(cur.cv);
   ctx.clearRect(0, 0, w, h);
+  // 先显示主频谱，再下载下半部分的对照图。
+  const mainImage = getImg(cur.main?.spec);
   const halves = cur.ref ? [[cur.main, 0, Math.floor(h / 2) - 1], [cur.ref, Math.floor(h / 2) + 1, h - Math.floor(h / 2) - 1]] : [[cur.main, 0, h]];
   for (const [it, y0, hh] of halves) {
     ctx.save(); ctx.beginPath(); ctx.rect(0, y0, w, hh); ctx.clip(); ctx.translate(0, y0);
-    if (it?.spec) { drawSpec(ctx, w, hh, it.spec); freqAxis(ctx, w, hh); }
+    if (it?.spec) {
+      drawSpec(ctx, w, hh, y0 && mainImage && !mainImage.complete ? null : it.spec);
+      freqAxis(ctx, w, hh);
+    }
     else { ctx.fillStyle = '#0b0d11'; ctx.fillRect(0, 0, w, hh); }
     if (it) tag(ctx, it.name, it.color, 38, 5);
     ctx.restore();
