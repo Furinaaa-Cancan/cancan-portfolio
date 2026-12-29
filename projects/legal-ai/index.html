@@ -10,6 +10,18 @@
   <script async src="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/nearby.js"></script>
   <link rel="icon" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cancan-portfolio-media.oss-cn-shanghai.aliyuncs.com/portfolio/9291b663a50faf29/assets/style.css?v=nearby" />
+  <style>
+    .tl-chart { display: grid; grid-template-columns: 1fr 1fr; max-width: 760px; }
+    .tl-chart .ttl { font-size: 13.5px; }
+    .tl-chart .mon { font-size: 11px; fill: var(--muted); }
+    @media (max-width: 1180px) {
+      .tl-row { grid-template-columns: 1fr; gap: 10px; }
+      .tl-row .lbl i { display: inline; margin-left: 8px; }
+    }
+    @media (max-width: 640px) {
+      .tl-chart { grid-template-columns: 1fr; max-width: 420px; }
+    }
+  </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -88,24 +100,88 @@
           <div class="fact"><span class="k">职责</span><b>独立负责全栈 AI 工程</b></div>
           <div class="fact"><span class="k">产品</span><b>法律广告合规 Agent</b></div>
         </div>
-                <div class="row tl-row">
-        <span class="lbl">时间线<i>2026</i></span>
-        <svg class="tl-svg" viewBox="0 0 600 110" role="img" aria-label="时间线 2026（鱼骨图）：1–8 月开发与交付，9 月内部规划，10 月底政府展会">
-<path class="spine" d="M8 56 H495.6"/>
-<path class="spine plan" d="M495.6 56 H580"/>
-<path class="head" d="M580 49 L596 56 L580 63 Z"/>
-<g class="bone"><title>01 月 · 项目立项，明确审核场景与目标</title><line x1="24.0" y1="56" x2="38.0" y2="30"/><circle class="joint" cx="24.0" cy="56" r="2.6"/><text class="ttl" x="38.0" y="23" text-anchor="middle">立项</text><text class="mon" x="24.0" y="71" text-anchor="middle">01</text></g>
-<g class="bone"><title>01 月 · 行业与法规调研，梳理审核规则</title><line x1="76.4" y1="56" x2="90.4" y2="82"/><circle class="joint" cx="76.4" cy="56" r="2.6"/><text class="ttl" x="90.4" y="97" text-anchor="middle">调研</text><text class="mon" x="76.4" y="48" text-anchor="middle">01</text></g>
-<g class="bone"><title>02 月 · 监管案例与法规数据爬取入库</title><line x1="128.8" y1="56" x2="142.8" y2="30"/><circle class="joint" cx="128.8" cy="56" r="2.6"/><text class="ttl" x="142.8" y="23" text-anchor="middle">爬虫</text><text class="mon" x="128.8" y="71" text-anchor="middle">02</text></g>
-<g class="bone"><title>03 月 · 首版审核流水线上 GitHub</title><line x1="181.2" y1="56" x2="195.2" y2="82"/><circle class="joint" cx="181.2" cy="56" r="2.6"/><text class="ttl" x="195.2" y="97" text-anchor="middle">开发启动</text><text class="mon" x="181.2" y="48" text-anchor="middle">03</text></g>
-<g class="bone"><title>04 月 · 本地离线部署、远程运维、端到端验收</title><line x1="233.6" y1="56" x2="247.6" y2="30"/><circle class="joint" cx="233.6" cy="56" r="2.6"/><text class="ttl" x="247.6" y="23" text-anchor="middle">现场交付</text><text class="mon" x="233.6" y="71" text-anchor="middle">04</text></g>
-<g class="bone"><title>05 月 · 追问不重跑、逐段修订</title><line x1="286.0" y1="56" x2="300.0" y2="82"/><circle class="joint" cx="286.0" cy="56" r="2.6"/><text class="ttl" x="300.0" y="97" text-anchor="middle">多轮对话</text><text class="mon" x="286.0" y="48" text-anchor="middle">05</text></g>
-<g class="bone"><title>06 月 · 并行工具、取消、fallback、防发散</title><line x1="338.4" y1="56" x2="352.4" y2="30"/><circle class="joint" cx="338.4" cy="56" r="2.6"/><text class="ttl" x="352.4" y="23" text-anchor="middle">Agent 引擎</text><text class="mon" x="338.4" y="71" text-anchor="middle">06</text></g>
-<g class="bone"><title>07 月 · 逐段签认责任链，双 Harness 定稿</title><line x1="390.8" y1="56" x2="404.8" y2="82"/><circle class="joint" cx="390.8" cy="56" r="2.6"/><text class="ttl" x="404.8" y="97" text-anchor="middle">签认·架构</text><text class="mon" x="390.8" y="48" text-anchor="middle">07</text></g>
-<g class="bone"><title>08 月 · 知识库入库、法源注册表与审计</title><line x1="443.2" y1="56" x2="457.2" y2="30"/><circle class="joint" cx="443.2" cy="56" r="2.6"/><text class="ttl" x="457.2" y="23" text-anchor="middle">法源治理</text><text class="mon" x="443.2" y="71" text-anchor="middle">08</text></g>
-<g class="bone"><title>09 月 · 内部会议，规划下一阶段</title><line x1="495.6" y1="56" x2="509.6" y2="82"/><circle class="joint" cx="495.6" cy="56" r="2.6"/><text class="ttl" x="509.6" y="97" text-anchor="middle">内部规划</text><text class="mon" x="495.6" y="48" text-anchor="middle">09</text></g>
-<g class="bone next"><title>10 月底 · 政府展会（计划中）</title><line x1="548.0" y1="56" x2="562.0" y2="30"/><circle class="joint" cx="548.0" cy="56" r="2.6"/><text class="ttl" x="562.0" y="23" text-anchor="middle">政府展会</text><text class="mon" x="548.0" y="71" text-anchor="middle">10</text></g>
-</svg>
+        <div class="row tl-row">
+          <span class="lbl">时间线<i>2026–2027</i></span>
+          <div class="tl-chart" role="img" aria-label="2026 年 1 月立项、调研，2 月爬虫，3 月开发启动，4 月现场交付，5 月多轮对话，6 月 Agent 引擎，7 月签认与架构，8 月法源治理，9 月内部规划，10 月底原计划参加政府展会，11 月 NUC 对接企业，12 月上线前测试。2027 年 1 月计划上线。">
+            <svg class="tl-svg" viewBox="0 0 336 110" text-anchor="middle" aria-hidden="true">
+              <path class="spine" d="M0 56 H336"/>
+              <g class="bone" transform="translate(16 56)">
+                <title>01 月 · 项目立项，明确审核场景与目标</title>
+                <line x2="11" y2="-26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="-33">立项</text><text class="mon" y="16">01</text>
+              </g>
+              <g class="bone" transform="translate(62 56)">
+                <title>01 月 · 行业与法规调研，梳理审核规则</title>
+                <line x2="11" y2="26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="41">调研</text><text class="mon" y="-8">01</text>
+              </g>
+              <g class="bone" transform="translate(108 56)">
+                <title>02 月 · 监管案例与法规数据爬取入库</title>
+                <line x2="11" y2="-26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="-33">爬虫</text><text class="mon" y="16">02</text>
+              </g>
+              <g class="bone" transform="translate(154 56)">
+                <title>03 月 · 首版审核流水线上 GitHub</title>
+                <line x2="11" y2="26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="41">开发启动</text><text class="mon" y="-8">03</text>
+              </g>
+              <g class="bone" transform="translate(200 56)">
+                <title>04 月 · 本地离线部署、远程运维、端到端验收</title>
+                <line x2="11" y2="-26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="-33">现场交付</text><text class="mon" y="16">04</text>
+              </g>
+              <g class="bone" transform="translate(246 56)">
+                <title>05 月 · 追问不重跑、逐段修订</title>
+                <line x2="11" y2="26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="41">多轮对话</text><text class="mon" y="-8">05</text>
+              </g>
+              <g class="bone" transform="translate(292 56)">
+                <title>06 月 · 并行工具、取消、fallback、防发散</title>
+                <line x2="11" y2="-26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="5" y="-33">Agent 引擎</text><text class="mon" y="16">06</text>
+              </g>
+            </svg>
+            <svg class="tl-svg" viewBox="0 0 336 110" text-anchor="middle" aria-hidden="true">
+              <path class="spine" d="M0 56 H252"/>
+              <path class="spine plan" d="M252 56 H320"/>
+              <path class="head" d="M320 49 L335 56 L320 63 Z"/>
+              <g class="bone" transform="translate(22 56)">
+                <title>07 月 · 逐段签认责任链，双 Harness 定稿</title>
+                <line x2="11" y2="26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="41">签认·架构</text><text class="mon" y="-8">07</text>
+              </g>
+              <g class="bone" transform="translate(68 56)">
+                <title>08 月 · 知识库入库、法源注册表与审计</title>
+                <line x2="11" y2="-26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="-33">法源治理</text><text class="mon" y="16">08</text>
+              </g>
+              <g class="bone" transform="translate(114 56)">
+                <title>09 月 · 内部会议，规划下一阶段</title>
+                <line x2="11" y2="26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="41">内部规划</text><text class="mon" y="-8">09</text>
+              </g>
+              <g class="bone next" transform="translate(160 56)">
+                <title>10 月底 · 政府展会（计划中）</title>
+                <line x2="11" y2="-26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="-33">政府展会</text><text class="mon" y="16">10</text>
+              </g>
+              <g class="bone" transform="translate(206 56)">
+                <title>11 月 · NUC 对接企业</title>
+                <line x2="11" y2="26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="41">NUC 对接企业</text><text class="mon" y="-8">11</text>
+              </g>
+              <g class="bone now" transform="translate(252 56)">
+                <title>12 月 · 上线前测试</title>
+                <line x2="11" y2="-26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="-33">上线前测试</text><text class="mon" y="16">12</text>
+              </g>
+              <g class="bone next" transform="translate(302 56)">
+                <title>2027 年 1 月 · 计划上线</title>
+                <line x2="11" y2="26"/><circle class="joint" r="2.6"/>
+                <text class="ttl" x="11" y="41">上线</text><text class="mon" y="-8">2027.01</text>
+              </g>
+            </svg>
+          </div>
         </div>
                 <div class="row prob-row">
           <span class="lbl lbl-hero"><i>01</i>发现的<br />问题<em>Problem</em></span>
